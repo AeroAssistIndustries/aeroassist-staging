@@ -1,0 +1,301 @@
+/* ============================================================
+   AeroAssist — refinement layer (plugin 1.24.0)
+   Loads last. Quieter type, calmer surfaces, one slim closing band,
+   and the rebuilt tools: console guide, plan summary, aircraft compare.
+   ============================================================ */
+
+/* ---------- 1. type: lighter display weight, steadier measure ---------- */
+html h1,html h2,html h3,html :is(h4,.h4){font-weight:600;letter-spacing:-.015em}
+html .aa-hero h1,html .aa-sub h1{font-weight:600;letter-spacing:-.015em}
+html body{line-height:1.66}
+html .sec-head h2{line-height:1.1;margin-bottom:14px}
+html .sec-head{margin-bottom:clamp(26px,2.8vw,44px)}
+html .rule,html .kicker{letter-spacing:.07em;font-size:12px}
+html .aa-sub .lead,html .aa-hero .lead{line-height:1.62}
+
+/* ---------- 2. calmer surfaces: no cursor glow, no sheen sweep, no pulsing dots ---------- */
+html .glow-card::before,html .glow-card::after{display:none!important}
+html .btn-primary::after,html .btn-signal::after{display:none!important}
+html .rule::before{box-shadow:none!important;width:5px;height:5px}
+html .btn{letter-spacing:.05em;font-size:13px}
+html .aa-hero h1,html .aa-sub h1{text-shadow:none}
+
+/* ---------- 3. one slim closing band instead of three stacked blocks ---------- */
+html body:not(.pg-index) .aa-next-h,html body:not(.pg-index) .aa-next-grid{display:none!important}
+html body:not(.pg-index) .sec.aa-next{padding:clamp(28px,3vw,44px) 0}
+html body:not(.pg-index) .aa-cta{margin-top:0;padding:22px 28px;gap:16px 36px;box-shadow:none}
+html body:not(.pg-index) .aa-cta::before{display:none}
+html body:not(.pg-index) .aa-cta .kicker{display:none}
+html body:not(.pg-index) .aa-cta h2{font-size:var(--t-h2);margin-bottom:4px;letter-spacing:-.012em}
+html body:not(.pg-index) .aa-cta p{font-size:16px;line-height:1.5;max-width:70ch}
+html body:not(.pg-index) .aa-cta-act{flex-direction:row;align-items:center;gap:20px}
+html .aa-cta-act .aa-mail{font-size:12px}
+
+/* footer: the flags-and-seals block and the four compliance cards become one line; the HQ clock and weather panel goes */
+html .site-foot .hq{display:none!important}
+html .site-foot .allegiance{grid-template-columns:1fr;gap:0;padding:26px 0 0;margin-bottom:0;border-bottom:0}
+html .site-foot .allegiance>div:first-child{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+html .site-foot .alg-flags{margin:0;display:flex;align-items:center;gap:8px}
+html .site-foot .alg-flags .flag{height:16px;width:auto}
+html .site-foot .alg-flags>:not(.flag){display:none}
+html .site-foot .alg-h{font-size:14px!important;letter-spacing:.07em;line-height:1.3;margin:0;font-weight:600}
+html .site-foot .alg-h br{display:none}
+html .site-foot .allegiance p,html .site-foot .alg-seals,html .site-foot .alg-note,html .site-foot .allegiance~.alg-fine{display:none}
+html .site-foot .aa-compliance{margin:14px 0 30px;padding:0 0 26px}
+html .site-foot .aa-compliance>h2,html .site-foot .aa-compliance>p{display:none}
+html .site-foot .aa-compliance ul{display:flex;flex-wrap:wrap;gap:8px}
+html .site-foot .aa-comp{padding:7px 12px;gap:8px;align-items:center;background:none;border-color:rgba(255,255,255,.14)}
+html .site-foot .aa-comp::before,html .site-foot .aa-comp::after{display:none}
+html .site-foot .aa-comp .ico{width:16px;height:16px;border:0;background:none;padding:0}
+html .site-foot .aa-comp .ico svg{width:14px;height:14px}
+html .site-foot .aa-comp .tx{display:flex;align-items:baseline;gap:8px}
+html .site-foot .aa-comp .tx b{font-size:12px;letter-spacing:.06em}
+html .site-foot .aa-comp .tx em{font-size:12px;letter-spacing:.07em;font-style:normal;margin:0}
+html .site-foot .aa-comp .tx small{display:none}
+
+/* ---------- 4. console: guide bar, quiet controls, phone tabs ---------- */
+.cg{display:grid;grid-template-columns:1fr auto;gap:0;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+.cg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.cg-steps li{display:flex;gap:12px;align-items:center;padding:14px 18px;border-right:1px solid rgba(255,255,255,.08);opacity:.5;transition:opacity .25s,background .25s}
+.cg-steps li i{flex:0 0 26px;height:26px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace;font-style:normal;border:1px solid rgba(255,255,255,.28);color:#fff}
+.cg-steps li b{display:block;font:700 13px 'Oxanium',sans-serif;letter-spacing:.04em;color:#fff}
+.cg-steps li em{display:block;font-style:normal;font-size:12px;line-height:1.35;color:var(--mist-dim,#9A9DA4)}
+.console[data-step="1"] .cg-steps li[data-s="1"],.console[data-step="2"] .cg-steps li[data-s="2"],.console[data-step="3"] .cg-steps li[data-s="3"]{opacity:1;background:linear-gradient(180deg,rgba(226,190,114,.10),rgba(226,190,114,.02))}
+.console[data-step="1"] .cg-steps li[data-s="1"] i,.console[data-step="2"] .cg-steps li[data-s="2"] i,.console[data-step="3"] .cg-steps li[data-s="3"] i{background:#E2BE72;border-color:#E2BE72;color:#120c02}
+.console[data-step="2"] .cg-steps li[data-s="1"],.console[data-step="3"] .cg-steps li[data-s="1"],.console[data-step="3"] .cg-steps li[data-s="2"]{opacity:.8}
+.console[data-step="2"] .cg-steps li[data-s="1"] i,.console[data-step="3"] .cg-steps li[data-s="1"] i,.console[data-step="3"] .cg-steps li[data-s="2"] i{border-color:rgba(61,214,140,.7);color:#3DD68C}
+.cg .demo-strip{border:0;margin:0;padding:10px 16px;display:flex;flex-flow:row nowrap;align-items:center;gap:14px;background:none;max-width:460px}
+.cg .demo-strip #demoStep{font-size:12px;line-height:1.4;color:var(--mist,#D2D5DA)}
+.cg .demo-strip #demoStep b{display:block;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#E2BE72;margin-bottom:2px}
+.cg .demo-strip .btn-sm{white-space:nowrap}
+.console .cbtn:disabled{opacity:.38;cursor:not-allowed}
+.console .deck-hint{display:none;margin:10px 14px 0;padding:9px 12px;border:1px dashed rgba(255,255,255,.2);font-size:12px;line-height:1.4;color:var(--mist,#D2D5DA)}
+.console:not([data-step="3"]) .deck-hint{display:block}
+.console[data-step="2"] #btnDispatch:not(:disabled){box-shadow:0 0 0 1px #E2BE72,0 0 0 5px rgba(226,190,114,.18)}
+.cg-tabs{display:none}
+@media (max-width:1080px){
+  .cg{grid-template-columns:1fr}
+  .cg .demo-strip{max-width:none;border-top:1px solid rgba(255,255,255,.08)}
+}
+@media (max-width:860px){
+  .cg-steps li{padding:10px 10px;gap:8px}
+  .cg-steps li em{display:none}
+  .cg-steps li b{font-size:11.5px}
+  .cg-steps li i{flex-basis:22px;height:22px}
+  .cg-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(255,255,255,.1);position:sticky;top:var(--aa-stick,56px);z-index:3;background:#2D2F34}
+  .cg-tabs button{appearance:none;background:none;border:0;border-right:1px solid rgba(255,255,255,.08);padding:12px 6px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mist-dim,#9A9DA4)}
+  .cg-tabs button[aria-selected="true"]{color:#120c02;background:linear-gradient(100deg,#F7E8BC,#E2BE72 55%,#C9973F)}
+  .console[data-tab] .con-grid>.con-col{display:none}
+  .console[data-tab="calls"] .con-grid>.con-col.l{display:block}
+  .console[data-tab="map"] .con-grid>.con-col:not(.l):not(.r){display:block}
+  .console[data-tab="air"] .con-grid>.con-col.r{display:block}
+  .console[data-tab] .con-bottom .kpis{display:none}
+  .console[data-tab] .con-bottom .logbox{max-height:132px;overflow:auto}
+}
+
+/* ---------- 5. plan summary (Plan a deployment) ---------- */
+.aa-plan{margin-top:clamp(28px,3vw,44px);border:1px solid rgba(20,22,28,.14);border-top:2px solid #C9A44E;background:#fff;color:#14161c;box-shadow:0 30px 60px -40px rgba(20,22,28,.35)}
+.aa-plan-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 24px 0}
+.aa-plan-h b{font:600 18px 'Oxanium',sans-serif;letter-spacing:.01em}
+.aa-plan-h span{font:500 12px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#7a6a3c}
+.aa-plan-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:14px 24px 6px}
+.aa-plan-c{padding:8px 22px 12px 0;border-right:1px solid rgba(20,22,28,.1);margin-right:22px}
+.aa-plan-c:last-child{border-right:0;margin-right:0;padding-right:0}
+.aa-plan-c h4{font:600 12px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6b7078!important;margin-bottom:8px}
+.aa-plan-c .big{font:600 20px 'Oxanium',sans-serif;line-height:1.1;color:#14161c}
+.aa-plan-c dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-size:14px}
+.aa-plan-c dt{color:#565b63}.aa-plan-c dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.aa-plan-f{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 24px 20px;border-top:1px solid rgba(20,22,28,.1);margin-top:8px}
+.aa-plan-f p{flex:1 1 280px;font-size:14px;line-height:1.5;color:#565b63;margin:0}
+.aa-plan-f .btn-line{color:#14161c;border-color:rgba(20,22,28,.3)}
+@media (max-width:820px){
+  .aa-plan-g{grid-template-columns:1fr;padding:10px 18px 0}
+  .aa-plan-c{border-right:0;margin-right:0;padding:10px 0 14px;border-bottom:1px solid rgba(20,22,28,.1)}
+  .aa-plan-c:last-child{border-bottom:0}
+  .aa-plan-h,.aa-plan-f{padding-left:18px;padding-right:18px}
+}
+/* the note on the briefing form when a plan or a comparison is attached */
+.aa-attached{margin:0 0 16px;padding:12px 14px;border:1px solid rgba(201,164,78,.6);background:rgba(226,190,114,.10);font-size:14px;line-height:1.45;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.aa-attached b{font-weight:600}
+.aa-attached button{appearance:none;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer;color:inherit;white-space:nowrap}
+
+/* ---------- 6. aircraft compare (Aircraft and pricing) ---------- */
+.aa-cmp{border:1px solid rgba(20,22,28,.14);background:#fff;color:#14161c}
+.aa-cmp-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(20,22,28,.12);background:#f6f7f9}
+.aa-cmp-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aa-cmp-pick>span{font:500 12px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6b7078;margin-right:4px}
+.aa-cmp-pick button{appearance:none;cursor:pointer;border:1px solid rgba(20,22,28,.25);background:#fff;color:#14161c;padding:8px 14px;font:600 13px 'Oxanium',sans-serif;letter-spacing:.04em;transition:.15s}
+.aa-cmp-pick button small{display:block;font:500 12px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;color:#7a7f87;margin-top:1px;text-transform:uppercase}
+.aa-cmp-pick button[aria-pressed="true"]{background:#32353C;border-color:#14161c;color:#fff}
+.aa-cmp-pick button[aria-pressed="true"] small{color:#E2BE72}
+.aa-cmp-diff{display:flex;align-items:center;gap:8px;font-size:14px;color:#3b3f46;cursor:pointer;user-select:none}
+.aa-cmp-diff input{width:16px;height:16px;accent-color:#B8912F}
+.aa-cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.aa-cmp th,.aa-cmp td{padding:12px 18px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(20,22,28,.08);font-size:14px;line-height:1.45}
+.aa-cmp thead th{position:sticky;top:var(--aa-stick,88px);z-index:2;background:#fff;border-bottom:1px solid rgba(20,22,28,.2);font:600 18px 'Oxanium',sans-serif}
+.aa-cmp thead th small{display:block;font:500 12px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#7a6a3c;margin-top:3px}
+.aa-cmp tbody th{width:190px;font:500 12px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6b7078}
+.aa-cmp tbody tr.same td{color:#6b7078}
+.aa-cmp.diff tbody tr.same{display:none}
+.aa-cmp td.na{color:#a0a4ab}
+.aa-cmp tfoot td{padding:14px 18px;border-bottom:0}
+.aa-cmp tfoot .btn{font-size:12px;padding:10px 14px}
+.aa-cmp-empty{padding:26px 18px;color:#565b63;font-size:14px}
+@media (max-width:760px){
+  .aa-cmp-bar{padding:12px}
+  .aa-cmp-pick button{padding:7px 10px;font-size:12px}
+  .aa-cmp table,.aa-cmp tbody,.aa-cmp tr,.aa-cmp td,.aa-cmp th{display:block}
+  .aa-cmp thead{display:block;position:sticky;top:var(--aa-stick,56px);z-index:2;background:#fff;border-bottom:1px solid rgba(20,22,28,.2)}
+  .aa-cmp thead tr,.aa-cmp tbody tr,.aa-cmp tfoot tr{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+  .aa-cmp tbody th{grid-column:1/-1}
+  .aa-cmp thead th{position:static;padding:10px 12px;font-size:14px;border-bottom:0}
+  .aa-cmp thead th:first-child,.aa-cmp tfoot td:first-child{display:none}
+  .aa-cmp tbody th{width:auto;padding:10px 12px 2px;border-bottom:0}
+  .aa-cmp tbody tr{border-bottom:1px solid rgba(20,22,28,.08)}
+  .aa-cmp.diff tbody tr.same{display:none}
+  .aa-cmp tbody td{border-bottom:0;padding:2px 12px 10px;font-size:14px}
+  .aa-cmp tfoot{display:block}.aa-cmp tfoot td{display:block;padding:10px 12px}
+  .aa-cmp tfoot .btn{width:100%;justify-content:center;padding:10px 6px;font-size:12px;letter-spacing:.06em}
+  :root body .aa-cmp tfoot .btn:has(> .bx){justify-content:center;padding:0 6px;gap:8px}
+  :root body .aa-cmp tfoot .btn .bx{display:none}
+}
+
+/* ---------- 7. phone fit ---------- */
+@media (max-width:860px){
+  .cg-steps .lg,.aa-cmp tfoot .lg{display:none}
+  .cg .demo-strip{flex-wrap:wrap;gap:8px 12px;padding:10px 12px}
+  .cg .demo-strip #demoStep{flex:1 1 180px}
+  html body:not(.pg-index) .aa-cta{grid-template-columns:1fr;padding:18px}
+  html body:not(.pg-index) .aa-cta-act{flex-wrap:wrap;gap:12px 18px}
+  .aa-plan-h{flex-direction:column;gap:4px}
+}
+
+/* ---------- status dots removed (v1.25.1): the green light beside "Drone as first responder", in the hero chip and the header strip ---------- */
+.hx-status .dot,.aa-cmd-dfr .dot{display:none!important}
+.hx-status{padding-left:12px}
+
+/* films on the missions page: a button on the picture, and the player (the same rules as the home hero's in hx-home.css) */
+.aa-sol-film{position:absolute;z-index:2;right:clamp(12px,1.8vw,24px);bottom:clamp(12px,1.7vw,22px);display:flex;align-items:center;gap:14px;margin:0;padding:8px 20px 8px 8px;border:1px solid rgba(255,255,255,.3);border-radius:0;background:rgba(43,46,53,0.78);color:#fff;text-align:left;font:inherit;cursor:pointer;transition:border-color .3s,background .3s}
+.aa-sol-film:hover,.aa-sol-film:focus-visible{border-color:#EBCB8A;background:rgba(43,46,53,0.78)}
+.aa-sol-film:focus-visible{outline:2px solid #EBCB8A;outline-offset:2px}
+.aa-sol-film .pl{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.55);transition:border-color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.aa-sol-film:hover .pl{border-color:#EBCB8A;transform:scale(1.05)}
+.aa-sol-film .pl i{display:block;margin-left:3px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.aa-sol-film .tx b{display:block;font:600 16px/1.1 'Oxanium',sans-serif;letter-spacing:.02em}
+.aa-sol-film .tx i{display:block;margin-top:6px;white-space:nowrap;font:500 12px/1 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#EBCB8A}
+.aa-sol-pic:has(.aa-sol-film) figcaption{right:auto;max-width:calc(100% - 290px)}
+@media (max-width:720px){
+  .aa-sol-film{right:10px;top:10px;bottom:auto;padding:4px 13px 4px 4px;gap:10px}
+  .aa-sol-film .pl{width:38px;height:38px}
+  .aa-sol-film .pl i{border-left-width:9px;border-top-width:5.5px;border-bottom-width:5.5px;margin-left:2px}
+  .aa-sol-film .tx b{font-size:14px}
+  .aa-sol-film .tx i{margin-top:5px;font-size:12px;letter-spacing:.07em}
+  .aa-sol-pic:has(.aa-sol-film) figcaption{right:16px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.aa-sol-film,.aa-sol-film .pl{transition:none}}
+.sx-box{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:16px;background:rgba(40,43,48,0.96);animation:sxBoxIn .3s ease both}
+.sx-box-in{position:relative;display:flex;flex-direction:column;max-width:100%;border:1px solid rgba(255,255,255,.18);background:#2A2C32;box-shadow:0 50px 140px -30px #000;animation:sxBoxUp .45s cubic-bezier(.2,.8,.2,1) both}
+.sx-box-in::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:linear-gradient(90deg,#B8912F,#E2BE72 50%,#F7E9BB)}
+.sx-box-h{display:flex;align-items:center;justify-content:space-between;gap:16px;height:46px;padding-left:16px;border-bottom:1px solid rgba(255,255,255,.12);font:500 12px/1 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#EBCB8A;white-space:nowrap}
+.sx-box-h span{overflow:hidden;text-overflow:ellipsis}
+.sx-box-x{position:relative;flex:none;width:46px;height:46px;margin:0;padding:0;border:0;border-left:1px solid rgba(255,255,255,.12);border-radius:0;background:transparent;color:#fff;cursor:pointer;transition:background .25s}
+.sx-box-x:hover{background:rgba(255,255,255,.08)}
+.sx-box-x:focus-visible{outline:2px solid #EBCB8A;outline-offset:-2px}
+.sx-box-x i::before,.sx-box-x i::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;margin:-.75px 0 0 -8px;background:currentColor;transform:rotate(45deg)}
+.sx-box-x i::after{transform:rotate(-45deg)}
+.sx-box video{display:block;height:min(calc(var(--sxh,100svh) - 82px),calc((100vw - 34px)*1.7778));width:auto;max-width:none;aspect-ratio:9/16;background:#27292C}
+.sx-box.wide video{width:min(1320px,calc(100vw - 34px),calc((var(--sxh,100svh) - 82px)*1.7778));height:auto;aspect-ratio:16/9}
+html.sx-box-open{overflow:hidden}
+.admin-bar .sx-box{top:32px;--sxh:calc(100svh - 32px)}
+@media (max-width:782px){.admin-bar .sx-box{top:46px;--sxh:calc(100svh - 46px)}}
+@keyframes sxBoxIn{from{opacity:0}to{opacity:1}}
+@keyframes sxBoxUp{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sx-box,.sx-box-in{animation:none}}
+
+/* ---------- 8. side to side (v1.35.0): the page runs from edge to edge with one margin (--g), on every window from a phone to a 4K screen ---------- */
+@media (min-width:1101px){
+  /* section headings: title on the left, its sentence on the right, one gold line across */
+  html .sec-head{max-width:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,220px);align-items:end}
+  html .sec-head>.rule{grid-column:1/-1}
+  html .sec-head>h2{grid-column:1;margin-bottom:0}
+  html .sec-head>p{grid-column:2;margin:0;max-width:64ch}
+  /* card rows that would leave one card alone on a wide window */
+  html .pay-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html .priv-grid,html .int-grid,html .met-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* questions: heading on the left, the list beside it */
+  html :is(#faq,#questions)>.wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);column-gap:clamp(40px,7vw,240px);align-items:start}
+  html :is(#faq,#questions)>.wrap>.sec-head{display:block;position:sticky;top:calc(var(--head-h) + 88px);margin-bottom:0}
+  html :is(#faq,#questions)>.wrap>.sec-head>p{margin-top:14px}
+  html :is(#faq,#questions)>.wrap>:not(.sec-head){grid-column:2}
+  /* privacy and terms: each heading beside its text */
+  html .aa-legal .legal-body:has(>h2.lh){max-width:none;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);column-gap:clamp(40px,7vw,240px)}
+  html .aa-legal .legal-body:has(>h2.lh)>*{grid-column:2;max-width:80ch}
+  html .aa-legal .legal-body>h2.lh{grid-column:1;margin:0;padding-top:30px}
+  html .aa-legal .legal-body>h2.lh+*{margin-top:30px}
+  /* contact: the form gets the larger part */
+  html .contact-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:clamp(40px,6vw,200px)}
+}
+@media (min-width:1500px){
+  html .int-grid,html .met-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  html .fd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1900px){html .priv-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* the investor and partner gates start at the same margin as every other page */
+html .iv-gate>.wrap{width:100%}
+
+/* ---------- signed in to WordPress: the site's header and page bar stand under the admin bar, not behind it ---------- */
+.admin-bar{--wpb:32px}
+@media (max-width:782px){.admin-bar{--wpb:46px}}
+@media (max-width:600px){.admin-bar{--wpb:0px}}
+.admin-bar .site-head{top:var(--wpb)}
+.admin-bar .aa-subbar{top:calc(var(--head-h) + var(--wpb))!important}
+@media (min-width:601px){html:has(>.admin-bar){scroll-padding-top:calc(var(--head-h) + 96px)}}
+@media (max-width:1100px) and (min-width:601px){.admin-bar .nav.mm-nav.open{top:calc(var(--head-h) + var(--cmd-h) + var(--wpb))}}
+@media (max-width:600px){.admin-bar .site-head:not(.pinned){top:46px}}
+
+/* ---------- 10. tablets: no card is left alone in the last row, the console closes up ---------- */
+@media (min-width:600px) and (max-width:899px){
+  html :is(.seq,.reg-track,.dock-grid,.trust-grid,.pay-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+  html :is(.trust-grid,.pay-grid)>:last-child:nth-child(odd){grid-column:1/-1}
+  html .dock-card:nth-child(2n){border-right:0}
+}
+@media (min-width:721px) and (max-width:899px){html .aa-tiers>:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:900px) and (max-width:1100px){
+  html .pay-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html .pay-grid>:last-child:nth-child(3n+1){grid-column:1/-1}
+  html .aa-tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){.con-grid{min-height:0}}
+#conMap text{font-size:12px}
+@media (max-width:640px){#conMap text{font-size:16px}}
+/* a finger needs a little more room than a mouse */
+@media (max-width:1100px){
+  .aa-crumbs a{padding:5px 0;margin:-5px 0}
+  input[type=range]:not(.hx *){height:28px;padding:12px 0;margin:-12px 0;box-sizing:border-box;background-clip:content-box!important}
+}
+/* the last line of the page keeps clear of the chat button and the round arrow in the corner */
+.tm-notice{padding-right:84px!important}
+@media (max-width:760px){.tm-notice{padding-right:58px!important}}
+/* tablets: the five aircraft to compare stay in one row; under the estimator the sentence has its own line and both buttons stand side by side */
+@media (min-width:700px) and (max-width:1023px){
+  .aa-cmp-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+  .aa-cmp-pick>span{grid-column:1/-1;margin:0}
+  .aa-cmp-pick button{padding:9px 4px}
+  .aa-cmp-pick button small{letter-spacing:0;line-height:1.25}
+}
+@media (min-width:700px) and (max-width:1100px){.aa-plan-f p{flex:1 1 100%}}
+@media (min-width:480px) and (max-width:759px){html body .lp-rewards>:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* company page: the way from the short gallery to the full one (1.37.0) */
+.gal-all{margin:26px 0 0}
+#gallery .sec-head p a{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* company page: how we started, in photos (1.38.0) */
+.hist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 16px}
+.hist li{display:flex;flex-direction:column;min-width:0}
+.hist .shot{aspect-ratio:3/4;margin-bottom:14px}
+.hist li>b{font-family:'Oxanium',system-ui,sans-serif;font-weight:600;font-size:18px;color:var(--gold-hi)}
+.hist li>span{margin-top:4px;font-size:16px;line-height:1.5;color:var(--mist);max-width:30ch}
+.hist .nb{white-space:nowrap}
+@media (max-width:1100px){.hist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.hist{gap:24px 12px}.hist .shot{margin-bottom:10px}.hist li>b{font-size:16px}.hist li>span{font-size:14px}}

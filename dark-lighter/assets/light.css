@@ -1,0 +1,11 @@
+/* AeroAssist dark theme, 20 % lighter (staging): charcoal in place of black */
+:root{color-scheme:dark}
+html,body{background:#2B2E35!important}
+.hx-show .sx-stage{background:radial-gradient(44% 48% at 68% 44%,#5A606C 0%,#434852 42%,rgba(43,46,53,0) 100%)}
+.hx-show .sx-shade{background:linear-gradient(90deg,rgba(43,46,53,.85) 0%,rgba(43,46,53,.35) 34%,rgba(43,46,53,0) 50%)!important}
+.has-xr3d[data-set="0"] .sx-stage{background:radial-gradient(46% 30% at 72% 47%,rgba(150,158,172,.45) 0%,rgba(80,86,98,.3) 45%,rgba(43,46,53,0) 100%),#2B2E35!important}
+/* the engine glows on the charcoal itself, with no black box round it */
+.lve-z{mix-blend-mode:screen}.lve-st{isolation:isolate}
+img:not(.gx-s img){background:none!important}
+.hx-pic,.hx-xr-img,.shot{background:#3A3E47}
+.lve-st::before{opacity:.25!important}.lve-z{filter:contrast(1.28) brightness(.92)}

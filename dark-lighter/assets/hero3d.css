@@ -1,0 +1,83 @@
+/* Home hero: live 3D XR-5 (hero3d.js) */
+.xr3d{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;opacity:0;transition:opacity .9s ease;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;z-index:1}
+.xr3d:active{cursor:grabbing}
+.has-xr3d[data-set="0"] .xr3d{opacity:1}
+.hx-show:not([data-set="0"]) .xr3d{pointer-events:none}
+.has-xr3d[data-set="0"] .sx-img{opacity:0;transition-duration:.6s}
+.has-xr3d[data-set="0"] .sx-stage{background:radial-gradient(46% 30% at 72% 47%,rgba(120,128,142,.5) 0%,rgba(61,66,75,0.34) 45%,rgba(42,44,50,0) 100%),linear-gradient(180deg,#2A2C32 0%,#2D3037 34%,#34383F 49%,#2D3035 62%,#2A2C32 100%)}
+.has-xr3d[data-set="0"] .sx-prog{visibility:hidden}
+.has-xr3d[data-set="0"] .sx-in{pointer-events:none}
+.has-xr3d[data-set="0"] .sx-in :is(a,button,.sx-cap,.hx-h1,.hx-lead){pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.xr3d{transition:none}}
+.has-xr3d[data-set="0"] .sx-stage::after{z-index:2}
+/* tools: one instrument strip (view, lights, livery, parts, specs), in the same type as the aircraft tabs */
+.xr3d-bar{position:absolute;z-index:4;top:18px;right:max(var(--gut,20px),calc((100% - var(--w,3840px))/2 + var(--gut,20px)));display:none;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;border:1px solid rgba(255,255,255,.14);background:rgba(43,46,53,0.84);box-shadow:0 14px 40px -18px rgba(0,0,0,.9)}
+.xr3d-bar::-webkit-scrollbar{display:none}
+.has-xr3d[data-set="0"] .xr3d-bar{display:flex;animation:xr3dBar .7s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes xr3dBar{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.xr3d-bar button{position:relative;flex:none;display:grid;grid-template-columns:18px auto;grid-template-rows:auto auto;column-gap:10px;row-gap:5px;align-content:center;align-items:center;min-width:104px;height:54px;padding:0 16px 2px 14px;border:0;border-right:1px solid rgba(255,255,255,.1);border-radius:0;background:transparent;color:rgba(255,255,255,.62);cursor:pointer;text-align:left;font:inherit;transition:background .25s,color .25s}
+.xr3d-bar button:hover{background:rgba(255,255,255,.05);color:#fff}
+.xr3d-bar svg{grid-row:1/3;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.9;transition:color .25s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.xr3d-bar button:hover svg{color:#EBCB8A}
+.xr3d-bar button:active svg{transform:scale(.86)}
+.xr3d-bar span{font:500 9px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap}
+.xr3d-bar b{font:700 14.5px/1 'Oxanium',system-ui,sans-serif;letter-spacing:.025em;color:#fff;white-space:nowrap}
+.xr3d-bar b.in{animation:xr3dVal .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes xr3dVal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.xr3d-bar i{position:absolute;left:14px;right:16px;bottom:7px;display:flex;gap:3px}
+.xr3d-bar u{flex:1;height:2px;background:rgba(255,255,255,.16);text-decoration:none;transition:background .3s}
+.xr3d-bar u.on{background:linear-gradient(90deg,#B8912F,#E2BE72 60%,#F7E9BB)}
+.xr3d-bar button.on{background:rgba(255,255,255,.07);color:#EBCB8A}
+.xr3d-bar button.on b{color:#F3DCA2}
+.xr3d-bar button.on::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,#B8912F,#E2BE72 50%,#F7E9BB)}
+.xr3d-bar button:focus-visible{outline:2px solid #EBCB8A;outline-offset:-2px}
+.xr3d-bar .rs{min-width:0;width:0;padding:0;border-right:0;overflow:hidden;grid-template-columns:18px;justify-content:center;opacity:0;transition:width .35s cubic-bezier(.2,.7,.2,1),opacity .3s,background .25s,color .25s}
+.xr3d-bar .rs.show{width:52px;opacity:1}
+.xr3d-bar .rs span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.xr3d-bar .rs svg{grid-row:1/3}
+.xr3d-bar .rs:hover svg{transform:rotate(-70deg)}
+/* skies behind the aircraft for dusk and night; they fade, so the change of light reads as one move */
+.xr3d-sky{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;transition:opacity 1.1s ease}
+.xr3d-sky.d{background:radial-gradient(52% 26% at 72% 53%,rgba(255,150,70,.42) 0%,rgba(190,74,38,.2) 46%,rgba(42,44,50,0) 100%),linear-gradient(180deg,#2A2C33 0%,#30323E 26%,#433742 43%,#674138 51.5%,#373136 58%,#2B2D32 74%,#2A2C32 100%)}
+.xr3d-sky.n{background:radial-gradient(38% 22% at 72% 52%,rgba(68,79,109,0.34) 0%,rgba(42,44,50,0) 100%),linear-gradient(180deg,#282A2F 0%,#292C33 44%,#2B303B 51%,#282B30 60%,#282A2F 100%)}
+.xr3d-dusk.has-xr3d[data-set="0"] .xr3d-sky.d,.xr3d-night.has-xr3d[data-set="0"] .xr3d-sky.n{opacity:1}
+/* spec callouts: a small gold label over the figure, a leader that draws itself, a dot on the part */
+.xr3d-specs{position:absolute;inset:0;z-index:2;pointer-events:none;visibility:hidden;transition:visibility 0s .5s}
+.has-xr3d[data-set="0"] .xr3d-specs.on{visibility:visible;transition-delay:0s}
+.xr3d-specs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xr3d-specs path{fill:none;stroke:#E2BE72;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;opacity:.9;transition:stroke-dashoffset .6s cubic-bezier(.3,.6,.2,1)}
+.xr3d-specs path.v{stroke-dashoffset:0}
+.xr3d-specs circle{opacity:0;transition:opacity .3s}
+.xr3d-specs circle.v{opacity:1}
+.xr3d-specs circle.d{fill:#F3DCA2}
+.xr3d-specs circle.h{fill:none;stroke:#E2BE72;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:xr3dHalo 2.6s ease-out infinite}
+@keyframes xr3dHalo{0%{transform:scale(.5);stroke-opacity:.9}70%,100%{transform:scale(1.7);stroke-opacity:0}}
+.xr3d-specs span{position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:4px;white-space:nowrap;opacity:0;transition:opacity .45s;text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 2px #000}
+.xr3d-specs span[data-r="0"]{align-items:flex-end}
+.xr3d-specs span.v{opacity:1}
+.xr3d-specs span:not(.v),.xr3d-specs path:not(.v),.xr3d-specs circle:not(.v){transition-delay:0s!important}
+.xr3d-specs span i{font:500 9px/1 'IBM Plex Mono',ui-monospace,monospace;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:#EBCB8A}
+.xr3d-specs span b{font:600 14.5px/1.05 'Oxanium',system-ui,sans-serif;letter-spacing:.025em;color:#fff}
+@media (max-width:1100px){.xr3d-bar{top:10px;left:8px;right:8px}.xr3d-bar button{min-width:96px;height:48px;padding:0 13px 2px 11px;column-gap:9px}.xr3d-bar b{font-size:13px}.xr3d-bar i{left:11px;right:13px;bottom:6px}.xr3d-specs span b{font-size:12px}.xr3d-specs span i{font-size:8px;letter-spacing:.18em}.xr3d-specs span{gap:3px}}
+@media (prefers-reduced-motion:reduce){.xr3d-specs path,.xr3d-specs span,.xr3d-sky{transition:none}.xr3d-specs circle.h{animation:none;opacity:0!important}.has-xr3d[data-set="0"] .xr3d-bar{animation:none}.xr3d-bar b.in{animation:none}}
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){.xr3d-bar{top:34px}}
+/* the tour button leads the strip in gold */
+.xr3d-bar button.tour{color:#EBCB8A}
+.xr3d-bar button.tour b{color:#F3DCA2}
+.xr3d-bar button.tour svg path{fill:currentColor;stroke:none}
+.xr3d-bar button.tour.on svg path{d:path("M5.6 5.6h4.8v4.8H5.6z")}
+/* the XR-5 tab says that it is live */
+.has-xr3d .sx-tab[data-key="xr5"] b::after{content:"3D";display:inline-block;margin-left:9px;padding:3px 5px 2px;border:1px solid rgba(235,203,138,.55);font:600 9px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#EBCB8A;vertical-align:3px}
+/* phones: four controls only (tour, lights, livery, specs), in one row along the bottom of the picture, clear of the aircraft */
+@media (max-width:760px){
+  .xr3d-bar{top:calc(var(--xr3d-h,260px) - 54px);left:10px;right:10px;max-width:none;overflow:visible}
+  .has-xr3d[data-set="0"] .xr3d-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .xr3d-bar button.view,.xr3d-bar button.parts,.xr3d-bar .rs,.xr3d-bar svg{display:none}
+  .xr3d-bar button{display:block;min-width:0;height:48px;padding:8px 6px 0 10px}
+  .xr3d-bar button.specs{border-right:0}
+  .xr3d-bar span{display:block;font-size:8px;letter-spacing:.16em}
+  .xr3d-bar b{display:block;margin-top:5px;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+  .xr3d-bar i{left:10px;right:8px;bottom:5px}
+  .xr3d-specs span b{font-size:11.5px}
+  .has-xr3d .sx-tab[data-key="xr5"] b::after{display:none}
+}

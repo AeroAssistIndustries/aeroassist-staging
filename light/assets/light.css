@@ -86,3 +86,4 @@ body.aa-light .hx-fleet .hx-pic .hx-pic-t :is(i,small,em,.k,.tg),body.aa-light .
 .partner-x .px-img{background:#F1F3F6!important}
 .partner-x .px-img::after{background:linear-gradient(0deg,rgba(255,255,255,.9),rgba(255,255,255,0))!important}
 .partner-x .px-img .cap{color:#0B1220!important}
+.tm-notice,.tm-notice *{color:#5A6677!important}
