@@ -1,0 +1,88 @@
+/* AeroAssist light theme (staging). Loads last. White surfaces, navy-black ink, deep gold for words, minted gold for keys and lines. */
+:root{color-scheme:light}
+html,body{background:#FFFFFF!important}
+body{color:#0B1220}
+::-webkit-scrollbar-thumb{background:rgba(11,18,32,.25)}
+/* ---- home tokens ---- */
+.hx{--ink:#FFFFFF;--ink-2:#FFFFFF;--ink-3:#F6F7F9;--ink-4:#EEF1F5;--hair:rgba(11,18,32,.11);--hair-2:rgba(11,18,32,.18);--hair-3:rgba(11,18,32,.32);--paper:#F5F6F8;
+  --mist:#3A4556;--mist-2:#5A6677;--gold:#8A6420;--gold-hi:#6E4E14;--cyan:#0A7C74}
+.hx :is(.hx-con,.hx-full,.hx-pic:not(.hx-bento .hx-pic),.sx-reel,.sx-img.vid){--ink:#06070A;--ink-2:#0B0D11;--ink-3:#11141A;--ink-4:#181C23;--hair:rgba(255,255,255,.09);--hair-2:rgba(255,255,255,.16);--hair-3:rgba(255,255,255,.28);--mist:#C9CDD4;--mist-2:#8E95A1;--gold:#D6B26C;--gold-hi:#EBCB8A;--cyan:#59E3D8}
+.hx-con,.hx-full{color:#fff}
+.hx-dark.hx-grid::before{--gl:rgba(9,12,18,.045)}
+/* the word gold: one rich gradient on every light headline */
+.hx :is(.hx-h2 em,.hx-h1 .g):not(.hx-full *),.aa-ipx h2 span{background:linear-gradient(100deg,#7A5714 0%,#B08430 34%,#8A6420 62%,#B8912F 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+/* ---- brand ---- */
+.logo .lk-word,.aa-logo .lk-word{filter:brightness(.2) contrast(1.1);opacity:1}
+/* ---- header ---- */
+.site-head,.hx-home .site-head,.site-head.pinned{background:rgba(255,255,255,.96)!important;border-bottom:1px solid rgba(11,18,32,.1)!important;box-shadow:0 10px 30px -26px rgba(11,18,32,.5)}
+/* ---- home hero ---- */
+.hx-show .sx-stage,.has-xr3d[data-set="0"] .sx-stage{background:radial-gradient(52% 46% at 68% 46%,#FFFFFF 0%,#F7F8FA 48%,rgba(236,239,243,0) 100%),linear-gradient(180deg,#F4F6F8 0%,#FBFBFC 40%,#EEF1F4 72%,#E7EBEF 100%)!important}
+.hx-show{background:#F4F6F8}
+.hx-show .sx-shade{background:none!important}
+.sx-cap{text-shadow:none!important}
+.sx-tabs{background:rgba(255,255,255,.9)!important;box-shadow:0 22px 44px -34px rgba(11,18,32,.45)}
+.hx-show .hx-btn--line{border-color:rgba(11,18,32,.3)}
+/* ---- aircraft cards ---- */
+.hx-xr-img,.pp-card .im,.hx-xr-img img{background:#F1F3F6}
+.hx-xr-img::after{background:linear-gradient(180deg,transparent 70%,rgba(255,255,255,.96) 100%)!important}
+.hx-xr-tag span:not(.gd){background:rgba(255,255,255,.9)!important;color:#0B1220!important}
+/* close-up pictures are white too: captions go dark */
+.hx-bento .hx-pic{background:#F1F3F6;border:1px solid rgba(11,18,32,.1)}
+.hx-bento .hx-pic::after{background:linear-gradient(180deg,transparent 62%,rgba(255,255,255,.94) 100%)!important}
+.hx-bento .hx-pic .hx-pic-t,.hx-bento .hx-pic .hx-pic-t *{color:#0B1220!important;text-shadow:none!important}
+.hx-close-bg{opacity:.0}
+/* ---- the engine: one dark stage on a white site, because its glow only reads in the dark ---- */
+.lve{color:#fff;--ink:#06070A;--mist:#C9CDD4;--mist-2:#8E95A1;--gold:#D6B26C;--gold-hi:#EBCB8A;--hair:rgba(255,255,255,.09);--hair-2:rgba(255,255,255,.16);--hair-3:rgba(255,255,255,.28)}
+.hx .lve :is(.hx-h2 em),.hx .lve.lvs .hx-h2 em{background:linear-gradient(103deg,#F7E9BB 0%,#DCBE76 20%,#C9A44E 42%,#F4E0AE 58%,#C9A44E 78%,#EEDBA2 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.lve .hx-flag,.hx-full .hx-flag{color:#fff;border-color:rgba(255,255,255,.4)}
+.lve .hx-eyebrow{color:rgba(255,255,255,.82)}
+/* glass keys over pictures and on the dark stage */
+.hx :is(.hx-full,.lve) .hx-btn--ghost{color:#fff!important;background:rgba(12,14,19,.5)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)!important}
+.hx :is(.hx-full,.lve) .hx-btn--ghost :is(.ar,.pl){color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important;background:transparent!important}
+.hx-close .hx-cta h2 em,.hx-stat .v .gd{background:linear-gradient(100deg,#7A5714 0%,#B08430 34%,#8A6420 62%,#B8912F 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hx-stat .v,.hx-xr-sp b{color:#0B1220}
+/* ---- footer ---- */
+.site-foot{background:#F6F7F9!important}
+.site-foot .flag,.site-foot .alg-flags .flag{box-shadow:0 0 0 1px rgba(11,18,32,.18)!important}
+.site-foot .aa-comp,.site-foot .aa-comp :is(b,.tx,.tx *){color:#0B1220!important}
+.site-foot .aa-comp .tx :is(em,small){color:#7A5714!important}
+/* ---- airframe diagram ---- */
+.anat-fig,.anat-fig svg{background:#F3F5F8!important}
+/* ---- white first: plain sections are pure white, every other one a soft paper grey ---- */
+body.aa-light main > .sec:not(.sec-deep){--paper:#FFFFFF!important}
+body.aa-light main > .aa-sub,body.aa-light main > .aa-legal,body.aa-light main > section:not(.sec):not([class*=hx-]){--paper:#FFFFFF!important}
+body.aa-light main > .sec.sec-deep{--paper:#F4F5F7!important}
+/* outline keys */
+:root body .btn.btn-line:not(.shot *,.console *){background:#FFFFFF!important;box-shadow:inset 0 0 0 1px rgba(11,18,32,.24),0 10px 22px -18px rgba(11,18,32,.5)!important}
+:root body .btn.btn-line:not(.shot *,.console *):hover{box-shadow:inset 0 0 0 1px rgba(138,100,32,.8),0 14px 26px -16px rgba(11,18,32,.45)!important}
+/* partner mark keeps its own colours on its own navy plate */
+.partner-x .px-copy .px-logo{background:#0B1A33;padding:16px 20px;width:190px;border-radius:2px}
+.hot circle{fill:#fff!important}.hot.on circle{fill:#8A6420!important}.hot.on text{fill:#fff!important}
+/* pictures carry their own white backdrop; no dark plate behind them while they load */
+img:not(.gx-s img){background:none!important}
+.cg,.feed,.console{color-scheme:dark}
+.cg-steps b,.cg .lg,.console .btn-sm.ghost,.cg .btn-sm.ghost{color:#fff!important}
+/* the 3D hero's evening and night looks, kept light so the words stay readable */
+.xr3d-sky.d{background:linear-gradient(180deg,#F6F1EC 0%,#F8E9DA 40%,#F6DCC2 52%,#F1ECE8 70%,#ECEEF1 100%)!important}
+.xr3d-sky.n{background:linear-gradient(180deg,#DDE3EC 0%,#D3DAE6 48%,#E3E7ED 66%,#E8EBEF 100%)!important}
+/* chosen models in the comparison */
+.pp-shot,.pp-gal,.gal-main{border-color:rgba(11,18,32,.14)!important}
+body.aa-light .aa-cmp-pick button[aria-pressed="true"]{background:#0B1220!important;border-color:#0B1220!important;color:#fff!important}
+body.aa-light .aa-cmp-pick button[aria-pressed="true"] small{color:#E2BE72!important}
+body.aa-light .aa-cmp-pick button[aria-pressed="true"] :is(b,span){color:#fff!important}
+.sx-prog i::after{background:linear-gradient(90deg,#8A6420,#D9B866)}
+@media(min-width:761px){.dk-shade{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 20%,rgba(255,255,255,.5) 34%,rgba(255,255,255,0) 50%),linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 14%,rgba(255,255,255,0) 78%,rgba(255,255,255,.6) 100%)!important}}
+/* the two long-range cards on the home page */
+.hx-fleet .hx-pic{--gold:#8A6420;--gold-hi:#6E4E14;background:linear-gradient(180deg,#FFFFFF,#EEF1F4)!important;border:1px solid rgba(11,18,32,.1);color:#0B1220!important}
+.hx-fleet .hx-pic::after,.hx-fleet .hx-pic::before{background:linear-gradient(180deg,rgba(255,255,255,0) 58%,rgba(255,255,255,.94) 100%)!important}
+.hx-fleet .hx-pic :is(b,span,h3,p,.go):not(.gd){color:#0B1220!important;text-shadow:none!important}
+.hx-fleet .hx-pic .go{border-color:rgba(11,18,32,.3)!important;background:#fff!important}
+body.aa-light .hx-fleet .hx-pic .hx-pic-t :is(i,small,em,.k,.tg),body.aa-light .hx-fleet .hx-pic .hx-pic-t>:first-child:not(b){color:#8A6420!important}
+.hx-bento .hx-pic::after{background:linear-gradient(180deg,rgba(255,255,255,0) 56%,rgba(255,255,255,.97) 88%)!important}
+/* any frame holding a white studio picture: light edge, dark caption */
+.shot,.pp-shot,.gal-t,figure{border-color:rgba(11,18,32,.12)}
+.shot:has(img:is([src*="images/xr/"],[src*="eng-unit"])) .cap{color:#0B1220!important;text-shadow:none!important;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.95) 60%)!important}
+.shot{border-color:rgba(11,18,32,.14)!important}
+.partner-x .px-img{background:#F1F3F6!important}
+.partner-x .px-img::after{background:linear-gradient(0deg,rgba(255,255,255,.9),rgba(255,255,255,0))!important}
+.partner-x .px-img .cap{color:#0B1220!important}
