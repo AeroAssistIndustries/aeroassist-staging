@@ -174,6 +174,103 @@ footer{border-top:1px solid var(--edge);padding-block:26px 40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 footer svg{height:20px;width:auto}
 .print-only{display:none}
+/* hero motion */
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.85}}
+@keyframes shim{0%,100%{opacity:.55;transform:scaleX(.9)}50%{opacity:1;transform:scaleX(1.06)}}
+@keyframes fluke{0%,68%{transform:translateY(54px)}75%{transform:translateY(0)}82%{transform:translateY(0) rotate(-5deg)}92%,100%{transform:translateY(54px)}}
+.stars circle{animation:twinkle 4.5s ease-in-out infinite}
+.stars circle:nth-child(2n){animation-delay:-1.6s}.stars circle:nth-child(3n){animation-delay:-3.1s}
+.shim{animation:shim 5s ease-in-out infinite;transform-origin:332px 284px}
+.fluke{animation:fluke 19s ease-in-out infinite}
+
+.chart{display:block;width:100%;height:auto;background:#0A0E15}
+.chart .sea{fill:#0A0E15}.chart .land{fill:#1A212E;stroke:#E2BE72;stroke-width:1.6;stroke-linejoin:round}
+.chart .grat{stroke:rgba(214,220,228,.09);stroke-width:1}.chart .gl{font:500 11px 'IBM Plex Mono',monospace;fill:#7D838E;letter-spacing:.08em}
+.chart .road{fill:none;stroke:#CDD2DA;stroke-opacity:.5;stroke-width:2.2;stroke-linecap:round}.chart .road.toll{stroke-dasharray:7 6;stroke-opacity:.35}
+.chart .rl{font:500 10.5px 'IBM Plex Mono',monospace;fill:#9AA1AD;letter-spacing:.16em}
+.chart .wl{font:500 12px 'IBM Plex Mono',monospace;fill:#5d6b82;letter-spacing:.32em}
+.chart .tl{font:700 15px 'Oxanium',sans-serif;fill:#FFFFFF;letter-spacing:.14em;paint-order:stroke;stroke:#1A212E;stroke-width:4px}
+.chart .frame{fill:rgba(91,237,226,.06);stroke:#5BEDE2;stroke-width:1.4;stroke-dasharray:5 4}.chart .fl{font:500 10.5px 'IBM Plex Mono',monospace;fill:#5BEDE2;letter-spacing:.14em}
+.chart .sb{fill:none;stroke:#CDD2DA;stroke-width:1.5}.chart .north{fill:#E2BE72}
+.chart .pin{cursor:pointer;outline:none}.chart .pin .halo{fill:#E2BE72;opacity:0;transition:opacity .2s}
+.chart .pin .dm{fill:#E2BE72;stroke:#0A0E15;stroke-width:2}.chart .pin .pn{font:700 13px 'Oxanium',sans-serif;fill:#1A1405}
+.chart .pin .pl{font:600 15px 'IBM Plex Sans',sans-serif;fill:#FFFFFF;paint-order:stroke;stroke:#0A0E15;stroke-width:4.5px;stroke-linejoin:round}
+.chart.ins .pin .pl{font-size:25px}.chart.ins .tl{font-size:23px}.chart.ins .rl,.chart.ins .wl,.chart.ins .gl{font-size:16px}
+.chart.ins .pin .dm{transform:rotate(45deg) scale(1.5)}.chart.ins .pin .pn{font-size:19px;transform:translateY(2px)}.chart.ins .pin .halo{r:38px}
+.chart .pin:hover .halo,.chart .pin:focus-visible .halo{opacity:.22}.chart .pin.on .halo{opacity:.34}.chart .pin.on .dm{fill:#F7E9BB}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:18px;align-items:start}
+.mapbox{border:1px solid var(--edge-gold);background:#0A0E15;min-width:0}
+.mapbox figcaption{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-top:1px solid var(--edge);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+figure{margin:0}
+.mapside{display:grid;gap:18px;min-width:0}
+.legendlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge)}
+.legendlist button{font:inherit;width:100%;text-align:left;cursor:pointer;color:var(--mist);background:var(--hull);border:0;padding:9px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.legendlist button b{font-family:var(--f-display);font-size:12px;color:var(--on-gold);background:var(--gold-grad);width:24px;height:24px;display:grid;place-content:center;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.legendlist button:hover,.legendlist button[aria-pressed="true"]{background:var(--hull-3);color:var(--white)}
+.pincard{border:1px solid var(--edge-gold);background:linear-gradient(180deg,rgba(226,190,114,.08),rgba(226,190,114,.02));padding:14px 16px;display:grid;gap:4px}
+.pincard strong{font-family:var(--f-display);font-size:16px;color:var(--white);font-weight:600}
+.pincard p{font-size:13.5px}
+.maprow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px;font-size:13px;color:var(--dim)}
+a.btn{display:inline-block;color:var(--on-gold)}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.in{font:inherit;font-family:var(--f-display);font-size:22px;font-weight:600;color:var(--white);background:var(--deep);border:1px solid var(--edge-2);padding:10px 12px;width:100%;font-variant-numeric:tabular-nums}
+.in:focus{border-color:var(--gold);outline:none}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.fx label,.field label{display:grid;gap:6px}
+.fx .eq{font-family:var(--f-display);font-size:22px;color:var(--gold);padding-bottom:10px}
+.rate{margin-top:12px;font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.rate input{font:inherit;font-family:var(--f-mono);width:74px;color:var(--gold-hi);background:var(--deep);border:1px solid var(--edge-2);padding:3px 6px;text-align:right}
+.cheat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge);margin-top:14px}
+.cheat div{background:var(--deep);padding:8px 10px;display:grid}
+.cheat b{font-family:var(--f-display);color:var(--white);font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.cheat span{font-family:var(--f-mono);font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tiprows{display:grid;gap:1px;background:var(--edge);border:1px solid var(--edge);margin-top:14px}
+.tiprows div{background:var(--deep);padding:10px 12px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}
+.tiprows b{font-family:var(--f-display);color:var(--gold);font-size:15px}
+.tiprows strong{color:var(--white);font-weight:600}
+.tiprows span{font-size:12.5px;color:var(--dim)}
+.phrases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge)}
+.phrases li{background:var(--deep);padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.panel .phrases{gap:1px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel .phrases li{padding:9px 12px;font-size:inherit}
+.phrases li::before{display:none}
+.legendlist li:last-child:nth-child(odd){grid-column:1/-1}
+.toolcol{display:grid;gap:18px;align-content:start;min-width:0}
+.tools .wide{grid-column:1/-1}
+.mapscroll{overflow-x:auto}
+.phrases strong{color:var(--white);font-weight:600;font-size:14.5px}
+.phrases span{grid-column:1;font-size:12.5px;color:var(--dim)}
+.say{grid-row:1/span 2;grid-column:2;font:inherit;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--gold);background:transparent;border:1px solid var(--edge-gold);padding:6px 9px}
+.say:hover{background:rgba(226,190,114,.12)}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge)}
+.wx div{background:var(--deep);padding:12px;display:grid;gap:2px}
+.wx b{font-family:var(--f-display);font-size:22px;color:var(--white);font-weight:700}
+.wx b small{font-size:13px;color:var(--dim);font-weight:500}
+.wx span{font-size:12.5px;color:var(--dim)}
+/* local */
+.eat{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.panel .eat li{padding:10px 0;border-bottom:1px solid var(--edge);font-size:13.5px}
+.panel .eat li::before{display:none}
+.panel .eat li:last-child{border-bottom:0;padding-bottom:0}
+.eat a{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;white-space:nowrap}
+.eat strong{color:var(--white);font-weight:600}
+/* mission log */
+.loggrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.meter{height:6px;background:var(--deep);border:1px solid var(--edge);margin:4px 0 14px}
+.meter i{display:block;height:100%;background:var(--gold-grad);width:0;transition:width .4s}
+.whale{text-align:center;display:grid;gap:10px;justify-items:center}
+.whale .count{font-family:var(--f-display);font-weight:800;font-size:84px;line-height:1}
+.whale .row{justify-content:center;margin-top:0}
+@media (max-width:1100px){.panel .phrases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.mapgrid,.tools,.loggrid{grid-template-columns:minmax(0,1fr)}
+  .panel .phrases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cheat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiprows div{grid-template-columns:44px minmax(0,1fr)}.tiprows span{grid-column:2}
+  .mapscroll .chart{min-width:780px}.mapscroll .chart.ins{min-width:560px}
+  .fx{grid-template-columns:minmax(0,1fr)}.fx .eq{display:none}}
 
 @media (max-width:860px){
   .day{grid-template-columns:minmax(0,1fr)}
@@ -192,8 +289,8 @@ footer svg{height:20px;width:auto}
   .depart{grid-template-columns:minmax(0,1fr)}
   .sos,.team{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:560px){.sos,.team{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:560px){.sos,.team{grid-template-columns:minmax(0,1fr)}.panel .phrases{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.fluke{transform:translateY(54px)}}
 
 /* ---------- document (PDF) mode ---------- */
 html.print{--deep:#FFFFFF;--hull:#F6F7F9;--hull-2:#EEF0F3;--hull-3:#E3E6EA;--edge:rgba(11,18,32,.14);--edge-2:rgba(11,18,32,.24);--edge-gold:rgba(138,100,32,.5);
@@ -202,7 +299,7 @@ html.print{--deep:#FFFFFF;--hull:#F6F7F9;--hull-2:#EEF0F3;--hull-3:#E3E6EA;--edg
 @page{size:Letter;margin:.55in 0 .6in 0}
 @page:first{margin-top:0}
 html.print body{font-size:10.4pt;line-height:1.5}
-html.print .bar,html.print .nav,html.print #timeline,html.print #picks,html.print .call,html.print .status,html.print .depart,html.print .book input,html.print footer{display:none}
+html.print #tools,html.print #log,html.print .pincard,html.print .maprow,html.print .say,html.print .stars,html.print .fluke,html.print .bar,html.print .nav,html.print #timeline,html.print #picks,html.print .call,html.print .status,html.print .depart,html.print .book input,html.print footer{display:none}
 html.print .print-only{display:block}
 html.print .wrap{max-width:none;padding:0}
 html.print .hero{background:#0A0E15;border:0;margin:0;padding:34pt 36pt 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}
@@ -256,14 +353,28 @@ html.print .sec-head{break-after:avoid}
 html.print .panel.book{break-inside:auto}
 html.print .day:first-child{padding-top:6pt}
 html.print #book{padding-top:26pt}
-html.print #essentials{break-inside:avoid}
+html.print #map{break-before:page}
+html.print #sos{break-before:page}
+html.print #leavepanel{display:none}
+html.print .mapgrid > .mapbox{width:84%;margin:0 auto}
+html.print .panel .phrases{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.print .mapgrid{grid-template-columns:1fr;gap:10pt}
+html.print .mapbox,html.print .legendlist,html.print .phrases{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+html.print .mapbox figcaption{color:#A2A8B3;border-color:rgba(214,220,228,.2)}
+html.print .mapside{grid-template-columns:1.25fr 1fr;align-items:start;gap:10pt}
+html.print .mapscroll .chart,html.print .mapscroll .chart.ins{min-width:0}
+html.print .legendlist{grid-template-columns:1fr}
+html.print .legendlist button{background:#fff;font-size:8.2pt;padding:2.5pt 8pt}
+html.print .panel .eat li{padding:5pt 0;font-size:9.2pt}
+html.print .eat a{display:none}
+html.print #local{break-inside:avoid}
 </style></head><body>
 
 
 <header class="bar"><div class="wrap">
   <a class="brand" href="#top" aria-label="AeroAssist Cabo 48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 200" role="img" aria-label="AeroAssist"><defs><linearGradient id="aag1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8912F"/><stop offset=".45" stop-color="#E2BE72"/><stop offset="1" stop-color="#F7E9BB"/></linearGradient></defs><path transform="translate(0,0) scale(1)" fill="url(#aag1)" fill-rule="evenodd" d="M127.88 152.62 L148.62 199.88 L185.88 199.88 L163.50 152.50 Z M57.75 152.62 L22.12 152.50 L0.00 199.88 L37.12 199.88 Z M92.62 0.88 L36.12 122.00 L36.62 122.62 L71.50 123.00 L58.88 152.12 L126.62 152.25 L126.88 151.00 L114.25 123.12 L148.62 122.62 L149.25 121.50 Z M92.38 76.88 L93.88 78.12 L113.75 121.75 L113.38 122.62 L72.00 122.25 Z"/></svg><b>AERO<span>ASSIST</span></b></a>
   <nav class="nav" aria-label="Sections">
-    <a href="#plan">Plan</a><a href="#picks">Riley's picks</a><a href="#book">Reservations</a><a href="#essentials">Essentials</a><a href="#sos">Emergency</a>
+    <a href="#plan">Plan</a><a href="#picks">Picks</a><a href="#map">Map</a><a href="#tools">Tools</a><a href="#local">Local</a><a href="#log">Mission log</a><a href="#book">Reservations</a><a href="#essentials">Essentials</a><a href="#sos">Emergency</a>
   </nav>
 </div></header>
 
@@ -280,9 +391,12 @@ html.print #essentials{break-inside:avoid}
     <rect x="0" y="0" width="760" height="270" fill="url(#glow)"/>
     <circle cx="332" cy="262" r="46" fill="#F7E9BB"/>
     <rect x="0" y="270" width="760" height="30" fill="url(#sea)" mask="url(#seamask)"/>
-    <g fill="#E2BE72"><rect x="300" y="275" width="66" height="1.6" opacity=".8"/><rect x="286" y="281" width="92" height="1.4" opacity=".5"/><rect x="310" y="287" width="50" height="1.4" opacity=".4"/><rect x="270" y="293" width="120" height="1.2" opacity=".25"/></g>
+    <g fill="#E2BE72" class="shim"><rect x="300" y="275" width="66" height="1.6" opacity=".8"/><rect x="286" y="281" width="92" height="1.4" opacity=".5"/><rect x="310" y="287" width="50" height="1.4" opacity=".4"/><rect x="270" y="293" width="120" height="1.2" opacity=".25"/></g>
     <path fill="#070A0F" fill-rule="evenodd" d="M760 270V40l-14 8-12-20-18 34-16-6-14 38-22-4-16 40-20-2-14 34-24-4-12 30-26 0-12 24-24 2-10-26-18-8-14-24-22-2-12 18-20 2-16 24-14 6-10 28-6 42ZM312 270l2-26q18-30 36 0l2 26Z"/>
     <path fill="#070A0F" d="M222 270l8-40 10-10 10 16 8 34ZM172 270l6-22 8-4 8 26Z"/>
+    <g fill="#F4E2B0" class="stars"><circle cx="60" cy="40" r="1.2"/><circle cx="148" cy="92" r="1"/><circle cx="236" cy="28" r="1.3"/><circle cx="420" cy="34" r="1.1"/><circle cx="512" cy="84" r="1"/><circle cx="36" cy="132" r="1"/><circle cx="566" cy="44" r="1.2"/></g>
+    <clipPath id="skyclip"><rect x="0" y="0" width="760" height="270.5"/></clipPath>
+    <g clip-path="url(#skyclip)"><g transform="translate(112 270)"><g class="fluke"><path fill="#070A0F" d="M0-26C-5-38-14-44-24-43C-17-38-11-33-7-23L-3 6H3L7-23C11-33 17-38 24-43C14-44 5-38 0-26Z"/></g></g></g>
   </svg>
 </div>
 <div class="factband"><div class="wrap">
@@ -323,6 +437,100 @@ html.print #essentials{break-inside:avoid}
   </div>
 </div></section>
 
+<section id="map"><div class="wrap">
+  <div class="sec-head"><div><div class="rule"></div><h2>The chart</h2></div><p>Every stop on one map, drawn from the real coastline. It lives on this page, so it works with no signal. Tap a number.</p></div>
+  <div class="mapgrid">
+    <figure class="mapbox"><div class="mapscroll" tabindex="0" aria-label="Map of Los Cabos, scrolls sideways"><svg class="chart" viewBox="0 0 1000 676.6" role="img" aria-label="Map of the Los Cabos coast"><defs><clipPath id="cpr"><rect width="1000" height="676.6"/></clipPath></defs><g clip-path="url(#cpr)"><rect class="sea" width="1000" height="676.6"/><line class="grat" x1="122.8" y1="0" x2="122.8" y2="676.6"/><text class="gl" x="127.8" y="668.6">110.10°W</text><line class="grat" x1="298.2" y1="0" x2="298.2" y2="676.6"/><text class="gl" x="303.2" y="668.6">110.00°W</text><line class="grat" x1="473.7" y1="0" x2="473.7" y2="676.6"/><text class="gl" x="478.7" y="668.6">109.90°W</text><line class="grat" x1="649.1" y1="0" x2="649.1" y2="676.6"/><text class="gl" x="654.1" y="668.6">109.80°W</text><line class="grat" x1="824.6" y1="0" x2="824.6" y2="676.6"/><text class="gl" x="829.6" y="668.6">109.70°W</text><line class="grat" x1="0" y1="552.7" x2="1000" y2="552.7"/><text class="gl" x="6" y="547.7">22.90°N</text><line class="grat" x1="0" y1="362.1" x2="1000" y2="362.1"/><text class="gl" x="6" y="357.1">23.00°N</text><line class="grat" x1="0" y1="171.5" x2="1000" y2="171.5"/><text class="gl" x="6" y="166.5">23.10°N</text><polygon class="land" points="1035.1,40.3 1035.1,105.3 1032.0,154.3 1025.9,187.4 1016.7,204.6 1004.4,205.9 992.5,208.1 981.1,211.4 970.2,215.6 959.6,220.8 947.7,226.0 934.3,231.0 919.5,235.9 903.3,240.6 891.0,244.7 882.7,248.0 878.3,250.6 877.9,252.5 877.2,253.0 876.3,252.1 875.2,249.7 873.9,245.9 872.5,243.0 870.9,241.1 869.3,240.1 867.5,240.1 866.9,241.1 867.3,243.0 868.9,245.9 871.5,249.7 868.7,255.6 860.6,263.7 847.1,274.0 828.3,286.4 813.7,297.7 803.4,307.9 797.4,317.1 795.6,325.2 794.8,332.1 795.1,337.8 796.3,342.4 798.5,345.7 797.9,350.1 794.6,355.6 788.6,362.1 779.8,369.7 770.5,376.1 760.6,381.1 750.2,384.8 739.3,387.1 730.4,389.8 723.6,392.6 718.9,395.7 716.2,399.1 710.6,403.6 702.1,409.3 690.6,416.2 676.1,424.3 665.2,429.5 658.0,431.9 654.4,431.5 654.4,428.1 653.3,427.8 651.1,430.4 647.8,436.0 643.4,444.6 640.0,452.9 637.6,461.0 636.2,468.9 635.7,476.5 631.9,485.1 624.7,494.6 614.0,505.1 600.0,516.5 589.6,524.1 582.8,527.9 579.6,527.9 580.0,524.1 579.3,521.3 577.3,519.4 574.1,518.4 569.7,518.4 567.3,518.4 566.9,518.4 568.4,518.4 571.9,518.4 574.1,520.3 575.0,524.1 574.6,529.8 572.8,537.5 569.1,543.9 563.4,549.1 555.7,553.2 546.1,556.1 538.3,557.8 532.3,558.6 528.3,558.2 526.1,556.8 522.5,556.1 517.4,556.1 511.0,556.8 503.1,558.2 495.7,560.1 488.9,562.5 482.7,565.3 477.0,568.7 472.5,572.0 469.2,575.3 467.1,578.7 466.2,582.0 464.9,584.0 463.2,584.8 461.0,584.2 458.3,582.3 456.5,581.7 455.4,582.4 455.0,584.4 455.5,587.7 456.4,590.0 457.7,591.2 459.4,591.3 461.6,590.4 464.5,590.2 468.0,591.0 472.1,592.5 477.0,594.9 478.2,597.1 475.8,599.3 469.7,601.3 460.1,603.2 447.6,604.7 432.2,605.6 414.0,606.1 393.0,606.1 372.0,602.7 351.2,596.1 330.5,586.1 309.9,572.7 288.8,556.8 267.3,538.2 245.4,517.0 223.0,493.2 205.4,473.0 192.4,456.6 184.2,443.8 180.7,434.8 176.3,425.4 171.1,415.6 164.9,405.5 157.9,395.0 152.0,384.6 147.1,374.4 143.4,364.3 140.8,354.3 138.0,345.9 135.2,339.3 132.2,334.2 129.2,330.9 125.2,318.8 120.4,297.8 114.7,268.0 108.1,229.4 101.4,195.7 94.6,166.9 87.7,142.9 80.7,123.9 73.2,100.1 65.1,71.5 56.6,38.1 47.5,0.0 103.3,-28.6 223.9,-47.6 409.4,-57.2 659.6,-57.2 847.4,-40.9 972.5,-8.4"/><polyline class="road" points="449.1,568.0 452.6,567.1 459.6,565.5 470.2,563.0 484.2,559.6 498.2,555.5 512.3,550.5 526.3,544.6 540.4,537.9 553.9,530.9 567.1,523.5 579.8,515.8 592.1,507.7 604.8,498.3 618.0,487.6 631.6,475.5 645.6,462.2 660.5,449.0 676.3,435.9 693.0,422.9 710.5,410.0 726.8,397.1 741.7,384.3 755.3,371.4 767.5,358.6 778.3,345.6 787.5,332.5 795.2,319.2 801.3,305.9 806.1,292.8 809.6,279.9 811.8,267.3 812.7,254.9 812.7,241.0 811.8,225.5 810.1,208.5 807.5,189.9 804.9,170.6 802.5,150.6 800.2,129.8 798.0,108.4 796.4,92.3 795.3,81.6 794.7,76.2"/><polyline class="road" points="438.6,564.2 435.3,562.8 428.7,560.2 418.9,556.3 405.7,551.0 392.0,545.9 377.7,540.9 362.9,536.0 347.6,531.3 331.1,524.1 313.6,514.6 295.0,502.7 275.2,488.4 256.5,472.3 238.7,454.4 221.9,434.8 206.1,413.3 192.8,391.3 181.8,368.7 173.2,345.4 167.1,321.6 160.1,295.4 152.2,266.8 143.4,235.9 133.8,202.5 123.7,166.8 113.2,128.6 102.2,88.1 90.8,45.3 82.2,13.1 76.5,-8.3 73.7,-19.1"/><polyline class="road toll" points="777.2,76.2 770.3,82.2 756.5,94.1 735.7,112.0 708.1,135.8 679.7,160.8 650.5,187.0 620.6,214.4 589.9,243.0 558.7,272.2 526.9,302.0 494.5,332.3 461.6,363.3 431.5,391.3 404.1,416.3 379.4,438.4 357.5,457.4 340.5,473.7 328.4,487.3 321.3,498.2 319.1,506.3 317.4,512.3 316.3,516.4 315.8,518.4"/><text class="rl" x="588" y="467" transform="rotate(-38 588 467)">HWY 1 · THE CORRIDOR</text><text class="rl" x="202" y="353" transform="rotate(-58 202 353)">HWY 19</text><text class="rl" x="518" y="219" transform="rotate(-44 518 219)">TOLL ROAD</text><text class="wl" x="123" y="543">PACIFIC OCEAN</text><text class="wl" x="746" y="543">SEA OF CORTEZ</text><text class="tl" x="474" y="505" text-anchor="middle">CABO SAN LUCAS</text><text class="tl" x="825" y="219" text-anchor="end">SAN JOSÉ DEL CABO</text><rect class="frame" x="410.5" y="559.4" width="94.7" height="59.1"/><text class="fl" x="513.3" y="622.5">DOWNTOWN · SEE INSET</text><path class="sb" d="M886.4 644.6V650.6H972.0V644.6"/><text class="gl" x="929.2" y="640.6" text-anchor="middle">5 km</text><g transform="translate(960.0 44)"><path class="north" d="M0 -24L9 12L0 5L-9 12Z"/><text class="gl" x="0" y="28" text-anchor="middle">N</text></g><g class="pin" data-pin="home" tabindex="0" role="button" aria-label="1. Home base, Diamante side" transform="translate(290.4 546.0)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">1</text><text class="pl" x="16" y="-12" text-anchor="start">Home base · Nobu</text></g><g class="pin" data-pin="monalisa" tabindex="0" role="button" aria-label="7. Sunset Monalisa" transform="translate(532.5 552.1)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">7</text><text class="pl" x="16" y="-10" text-anchor="start">Sunset Monalisa</text></g><g class="pin" data-pin="migrino" tabindex="0" role="button" aria-label="8. Migriño dunes" transform="translate(143.9 297.3)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">8</text><text class="pl" x="18" y="6" text-anchor="start">Migriño dunes</text></g><g class="pin" data-pin="canyon" tabindex="0" role="button" aria-label="9. Wild Canyon" transform="translate(654.4 386.9)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">9</text><text class="pl" x="-18" y="-10" text-anchor="end">Wild Canyon</text></g><g class="pin" data-pin="sjd" tabindex="0" role="button" aria-label="10. SJD airport" transform="translate(787.5 72.8)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">10</text><text class="pl" x="18" y="6" text-anchor="start">SJD airport</text></g><g class="pin" data-pin="consul" tabindex="0" role="button" aria-label="11. U.S. Consular Agency" transform="translate(796.5 327.8)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">11</text><text class="pl" x="18" y="6" text-anchor="start">U.S. Consular Agency</text></g></g></svg></div><figcaption><span>Los Cabos · Migriño to SJD</span><span>22.89°N 109.92°W</span></figcaption></figure>
+    <div class="mapside">
+      <figure class="mapbox"><div class="mapscroll" tabindex="0" aria-label="Map of downtown Cabo, scrolls sideways"><svg class="chart ins" viewBox="0 0 1000 623.7" role="img" aria-label="Map of downtown Cabo San Lucas and Land&#39;s End"><defs><clipPath id="cpi"><rect width="1000" height="623.7"/></clipPath></defs><g clip-path="url(#cpi)"><rect class="sea" width="1000" height="623.7"/><line class="grat" x1="111.1" y1="0" x2="111.1" y2="623.7"/><text class="gl" x="116.1" y="615.7">109.93°W</text><line class="grat" x1="296.3" y1="0" x2="296.3" y2="623.7"/><text class="gl" x="301.3" y="615.7">109.92°W</text><line class="grat" x1="481.5" y1="0" x2="481.5" y2="623.7"/><text class="gl" x="486.5" y="615.7">109.91°W</text><line class="grat" x1="666.7" y1="0" x2="666.7" y2="623.7"/><text class="gl" x="671.7" y="615.7">109.90°W</text><line class="grat" x1="851.9" y1="0" x2="851.9" y2="623.7"/><text class="gl" x="856.9" y="615.7">109.89°W</text><line class="grat" x1="0" y1="533.2" x2="1000" y2="533.2"/><text class="gl" x="6" y="528.2">22.87°N</text><line class="grat" x1="0" y1="332.0" x2="1000" y2="332.0"/><text class="gl" x="6" y="327.0">22.88°N</text><line class="grat" x1="0" y1="130.8" x2="1000" y2="130.8"/><text class="gl" x="6" y="125.8">22.89°N</text><polygon class="land" points="6592.6,-5308.2 6592.6,-4965.2 6584.5,-4664.2 6568.3,-4405.4 6544.0,-4188.5 6511.6,-4013.7 6471.1,-3881.0 6422.5,-3790.3 6365.7,-3741.7 6300.9,-3735.1 6237.3,-3725.9 6174.8,-3714.0 6113.4,-3699.5 6053.2,-3682.4 5994.2,-3662.6 5936.3,-3640.2 5879.6,-3615.2 5824.1,-3587.5 5764.8,-3560.2 5701.7,-3533.1 5634.8,-3506.4 5564.2,-3480.0 5489.9,-3453.9 5411.7,-3428.1 5329.9,-3402.7 5244.2,-3377.5 5169.0,-3354.3 5104.2,-3332.9 5049.8,-3313.4 5005.8,-3295.8 4972.2,-3280.1 4949.1,-3266.3 4936.3,-3254.3 4934.0,-3244.2 4931.1,-3238.0 4927.7,-3235.4 4923.6,-3236.7 4919.0,-3241.7 4913.8,-3250.5 4908.0,-3263.1 4901.6,-3279.5 4894.7,-3299.6 4887.4,-3317.2 4879.9,-3332.3 4872.1,-3344.8 4864.0,-3354.9 4855.6,-3362.4 4846.9,-3367.5 4838.0,-3370.0 4828.7,-3370.0 4822.3,-3367.5 4818.9,-3362.4 4818.3,-3354.9 4820.6,-3344.8 4825.8,-3332.3 4833.9,-3317.2 4844.9,-3299.6 4858.8,-3279.5 4858.5,-3253.7 4844.0,-3222.2 4815.4,-3185.1 4772.6,-3142.4 4715.6,-3094.0 4644.4,-3039.9 4559.0,-2980.2 4459.5,-2914.8 4371.2,-2852.2 4294.3,-2792.5 4228.6,-2735.6 4174.2,-2681.5 4131.1,-2630.3 4099.2,-2581.9 4078.7,-2536.3 4069.4,-2493.5 4062.8,-2453.9 4058.7,-2417.5 4057.3,-2384.1 4058.4,-2354.0 4062.2,-2326.9 4068.6,-2303.0 4077.5,-2282.3 4089.1,-2264.7 4093.5,-2244.3 4090.6,-2221.0 4080.4,-2194.9 4063.1,-2166.0 4038.5,-2134.2 4006.7,-2099.6 3967.6,-2062.2 3921.3,-2022.0 3873.6,-1985.2 3824.4,-1951.9 3773.7,-1922.0 3721.6,-1895.6 3668.1,-1872.7 3613.1,-1853.2 3556.7,-1837.1 3498.8,-1824.6 3446.5,-1811.4 3399.6,-1797.5 3358.2,-1783.1 3322.3,-1768.0 3292.0,-1752.3 3267.1,-1735.9 3247.7,-1718.9 3233.8,-1701.3 3212.1,-1680.6 3182.6,-1656.7 3145.3,-1629.7 3100.1,-1599.5 3047.2,-1566.2 2986.4,-1529.7 2917.8,-1490.1 2841.4,-1447.3 2774.6,-1412.1 2717.3,-1384.5 2669.6,-1364.3 2631.4,-1351.8 2602.7,-1346.7 2583.6,-1349.3 2574.1,-1359.3 2574.1,-1376.9 2571.2,-1386.7 2565.4,-1388.5 2556.7,-1382.6 2545.1,-1368.7 2530.7,-1347.1 2513.3,-1317.5 2493.1,-1280.1 2469.9,-1234.8 2449.4,-1190.2 2431.4,-1146.2 2416.1,-1102.8 2403.4,-1060.0 2393.2,-1017.9 2385.7,-976.4 2380.8,-935.6 2378.5,-895.3 2367.2,-852.6 2346.9,-807.3 2317.7,-759.5 2279.5,-709.2 2232.3,-656.4 2176.2,-601.1 2111.1,-543.2 2037.0,-482.9 1972.5,-432.6 1917.5,-392.3 1872.1,-362.1 1836.2,-342.0 1809.9,-332.0 1793.1,-332.0 1785.9,-342.0 1788.2,-362.1 1787.3,-379.8 1783.3,-394.8 1776.0,-407.4 1765.6,-417.5 1752.0,-425.0 1735.2,-430.1 1715.3,-432.6 1692.1,-432.6 1674.2,-432.6 1661.5,-432.6 1653.9,-432.6 1651.6,-432.6 1654.5,-432.6 1662.6,-432.6 1675.9,-432.6 1694.4,-432.6 1709.5,-427.5 1721.1,-417.5 1729.2,-402.4 1733.8,-382.3 1735.0,-357.1 1732.6,-326.9 1726.9,-291.7 1717.6,-251.5 1703.1,-214.4 1683.4,-180.4 1658.6,-149.6 1628.5,-122.0 1593.2,-97.5 1552.7,-76.1 1506.9,-57.8 1456.0,-42.8 1410.0,-30.5 1368.9,-21.1 1332.8,-14.5 1301.5,-10.7 1275.2,-9.7 1253.8,-11.6 1237.3,-16.3 1225.7,-23.9 1210.4,-29.6 1191.3,-33.3 1168.4,-35.2 1141.8,-35.2 1111.4,-33.3 1077.3,-29.6 1039.4,-23.9 997.7,-16.3 957.5,-7.5 918.7,2.5 881.4,13.8 845.5,26.4 811.1,40.2 778.1,55.3 746.5,71.7 716.4,89.3 689.5,106.9 665.8,124.5 645.3,142.1 627.9,159.7 613.7,177.3 602.7,194.9 594.9,212.5 590.3,230.1 584.5,244.3 577.5,254.9 569.4,262.2 560.2,266.0 549.8,266.3 538.2,263.1 525.5,256.5 511.6,246.5 499.7,239.9 489.9,236.7 482.1,237.0 476.3,240.8 472.5,248.0 470.8,258.7 471.1,272.9 473.4,290.5 476.9,305.2 481.5,317.2 487.3,326.3 494.2,332.6 502.3,336.1 511.6,336.7 522.0,334.5 533.6,329.5 546.9,326.6 561.9,326.0 578.7,327.6 597.2,331.3 617.5,337.3 639.5,345.5 663.2,355.9 688.7,368.4 704.6,380.7 710.9,392.6 707.8,404.3 695.0,415.6 672.7,426.6 640.9,437.3 599.5,447.7 548.6,457.7 490.2,466.5 424.2,474.1 350.7,480.3 269.7,485.4 181.1,489.2 85.1,491.7 -18.5,492.9 -129.6,492.9 -240.5,484.1 -351.0,466.5 -461.2,440.1 -571.2,404.9 -680.8,360.9 -790.2,308.1 -899.3,246.5 -1008.1,176.0 -1118.1,98.7 -1229.2,14.5 -1341.4,-76.7 -1454.9,-174.8 -1569.4,-279.8 -1685.2,-391.7 -1802.1,-510.5 -1920.1,-636.3 -2025.8,-752.3 -2118.9,-858.5 -2199.7,-955.0 -2267.9,-1041.8 -2323.8,-1118.8 -2367.2,-1186.1 -2398.1,-1243.6 -2416.7,-1291.4 -2437.5,-1340.1 -2460.6,-1389.8 -2486.1,-1440.4 -2513.9,-1492.0 -2544.0,-1544.5 -2576.4,-1597.9 -2611.1,-1652.3 -2648.1,-1707.6 -2682.3,-1762.6 -2713.5,-1817.3 -2741.9,-1871.7 -2767.4,-1925.8 -2789.9,-1979.6 -2809.6,-2033.0 -2826.4,-2086.1 -2840.3,-2138.9 -2854.5,-2187.4 -2868.9,-2231.4 -2883.7,-2271.0 -2898.7,-2306.2 -2914.1,-2337.0 -2929.7,-2363.4 -2945.6,-2385.4 -2961.8,-2403.0 -2980.3,-2443.9 -3001.2,-2508.0 -3024.3,-2595.4 -3049.8,-2706.1 -3077.5,-2840.0 -3107.6,-2997.2 -3140.0,-3177.6 -3174.8,-3381.3 -3209.8,-3572.1 -3245.1,-3750.1 -3280.7,-3915.1 -3316.6,-4067.3 -3352.7,-4206.5 -3389.2,-4332.9 -3425.9,-4446.4 -3463.0,-4547.0 -3501.4,-4660.1 -3541.1,-4785.9 -3582.2,-4924.2 -3624.6,-5075.1 -3668.4,-5238.6 -3713.6,-5414.6 -3760.1,-5603.2 -3807.9,-5804.4 -3684.6,-5980.5 -3390.3,-6131.4 -2924.8,-6257.1 -2288.2,-6357.7 -1480.6,-6433.2 -501.8,-6483.5 648.1,-6508.6 1969.1,-6508.6 3125.0,-6465.7 4115.7,-6380.0 4941.3,-6251.4 5601.8,-6079.9 6097.2,-5865.5 6427.5,-5608.3"/><text class="wl" x="93" y="563">PACIFIC OCEAN</text><text class="wl" x="704" y="251">BAHÍA SAN LUCAS</text><text class="tl" x="278" y="91" text-anchor="middle">CABO SAN LUCAS</text><text class="rl" x="522" y="286" text-anchor="middle">MARINA</text><text class="rl" x="250" y="388" text-anchor="middle">PEDREGAL</text><path class="sb" d="M881.6 591.7V597.7H972.0V591.7"/><text class="gl" x="926.8" y="587.7" text-anchor="middle">500 m</text><g transform="translate(960.0 44)"><path class="north" d="M0 -24L9 12L0 5L-9 12Z"/><text class="gl" x="0" y="28" text-anchor="middle">N</text></g><g class="pin" data-pin="farallon" tabindex="0" role="button" aria-label="2. El Farallón" transform="translate(361.1 442.6)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">2</text><text class="pl" x="-28" y="-22" text-anchor="end">El Farallón</text></g><g class="pin" data-pin="solmar" tabindex="0" role="button" aria-label="3. Mt. Solmar trailhead" transform="translate(527.8 382.3)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">3</text><text class="pl" x="0" y="62" text-anchor="middle">Mt. Solmar trailhead</text></g><g class="pin" data-pin="marina" tabindex="0" role="button" aria-label="4. Marina check-in" transform="translate(540.7 215.3)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">4</text><text class="pl" x="-28" y="-22" text-anchor="end">Marina · boats</text></g><g class="pin" data-pin="medano" tabindex="0" role="button" aria-label="5. Medano Beach" transform="translate(570.4 136.8)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">5</text><text class="pl" x="28" y="-22" text-anchor="start">Medano Beach</text></g><g class="pin" data-pin="arch" tabindex="0" role="button" aria-label="6. The Arch and Lover&#39;s Beach" transform="translate(694.4 388.3)"><circle class="halo" r="26"/><rect class="dm" x="-13" y="-13" width="26" height="26" transform="rotate(45)"/><text class="pn" y="5.5" text-anchor="middle">6</text><text class="pl" x="28" y="9" text-anchor="start">The Arch</text></g></g></svg></div><figcaption><span>Inset · downtown and Land's End</span></figcaption></figure>
+      <div class="pincard" id="pincard" aria-live="polite"><strong>Tap a pin</strong><p>Each number opens the stop and a link to navigate there.</p></div>
+      <ol class="legendlist" id="legendlist"></ol>
+    </div>
+  </div>
+  <div class="maprow"><a class="btn" href="Cabo-Map-AeroAssist.png" download>Download the map</a><span>For turn-by-turn with no signal: in Google Maps, search Cabo San Lucas, tap the place name, then Download offline map. Do it on hotel Wi-Fi.</span></div>
+</div></section>
+
+<section id="tools" style="background:var(--hull-2);border-block:1px solid var(--edge)"><div class="wrap">
+  <div class="sec-head"><div><div class="rule"></div><h2>Tools</h2></div><p>Pesos, tips, phrases and the forecast. All of it works offline.</p></div>
+  <div class="tools">
+    <div class="panel">
+      <h3>Pesos and dollars</h3>
+      <div class="fx">
+        <label for="fx-usd"><span class="mono">US dollars</span><input class="in" id="fx-usd" inputmode="decimal" autocomplete="off" value="20"></label>
+        <span class="eq">=</span>
+        <label for="fx-mxn"><span class="mono">Mexican pesos</span><input class="in" id="fx-mxn" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="rate"><label for="fx-rate">1 USD =</label><input id="fx-rate" inputmode="decimal" autocomplete="off" value="20.05"><span>MXN</span><span id="fx-asof">· mid-market rate, Jan 1, 2027. Edit it to match the rate you are quoted.</span></p>
+      <div class="cheat" id="cheat"></div>
+    </div>
+    <div class="toolcol">
+    <div class="panel">
+      <h3>Tip calculator</h3>
+      <div class="field"><label for="tip-bill"><span class="mono">Bill before tax, in pesos</span><input class="in" id="tip-bill" inputmode="decimal" autocomplete="off" value="1800"></label></div>
+      <div class="tiprows" id="tiprows"></div>
+      <p class="rate">Check the bill for a line marked Servicio or Propina first. If it is there, the tip is already in.</p>
+    </div>
+    <div class="panel">
+      <h3>Forecast</h3>
+      <div class="wx">
+        <div><span class="mono">Sat Jan 2</span><b>80° <small>/ 71°F</small></b><span>Clear. Sunset 5:47 PM.</span></div>
+        <div><span class="mono">Sun Jan 3</span><b>78° <small>/ 68°F</small></b><span>Clear. Gusts to 15 mph on the water.</span></div>
+        <div><span class="mono">Mon Jan 4</span><b>76° <small>/ 68°F</small></b><span>Clouds, 10% chance of a shower.</span></div>
+      </div>
+      <p class="rate">Highs and overnight lows, pulled Friday, January 1.</p>
+    </div>
+    </div>
+    <div class="panel wide">
+      <h3>Say it in Spanish</h3>
+      <ul class="phrases" id="phrases"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="local"><div class="wrap">
+  <div class="sec-head"><div><div class="rule"></div><h2>Local</h2></div><p>Where Cabo eats when it is not at a resort, what to order, and how tipping works here.</p></div>
+  <div class="grid3">
+    <div class="panel"><h3>Tacos worth the Uber</h3><ul class="eat">
+      <li><strong>Tacos Gardenias.</strong> Shrimp and fish tacos, a few steps from Medano Beach. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tacos+Gardenias+Cabo+San+Lucas">Maps</a></li>
+      <li><strong>Los Claros.</strong> Seafood tacos. The scallop one is the order. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Los+Claros+Cabo+San+Lucas">Maps</a></li>
+      <li><strong>Tacos Guss.</strong> Al pastor, downtown on Lázaro Cárdenas. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tacos+Guss+Cabo+San+Lucas">Maps</a></li>
+      <li><strong>La Lupita Taco &amp; Mezcal.</strong> Duck mole tacos and mezcal, near Medano. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=La+Lupita+Taco+%26+Mezcal+Cabo+San+Lucas">Maps</a></li>
+      <li><strong>Las Guacamayas.</strong> Rib tacos and chicharrón de queso, a crisp sheet of griddled cheese. Downtown. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Las+Guacamayas+Cabo+San+Lucas">Maps</a></li>
+    </ul></div>
+    <div class="panel"><h3>Order this</h3><ul>
+      <li><b>Smoked marlin tacos.</b> A Baja Sur classic: smoky, rich, often with melted cheese.</li>
+      <li><b>Chocolate clams.</b> Almejas chocolatas, named for the color of the shell. Raw with lime, or roasted.</li>
+      <li><b>A Damiana margarita.</b> Damiana is a Baja herbal liqueur. Ask for it in place of the orange liqueur.</li>
+      <li><b>Michelada.</b> Beer, lime, salt and spice over ice. The right drink after the dunes.</li>
+      <li><b>Water:</b> stick to bottled or the resort's filtered water.</li>
+    </ul></div>
+    <div class="panel"><h3>Tipping, the local way</h3><ul>
+      <li><b>Restaurants:</b> 15% of the pre-tax bill for good service, 20% for great.</li>
+      <li><b>Bars:</b> 20 to 40 pesos a drink.</li>
+      <li><b>Housekeeping:</b> 100 pesos on the pillow each morning, not a lump sum at the end.</li>
+      <li><b>Bags:</b> 40 to 100 pesos each. <b>Transfer driver:</b> $10 to $20.</li>
+      <li><b>Pesos beat dollars.</b> Bills only, no U.S. coins.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="log" style="background:var(--hull-2);border-block:1px solid var(--edge)"><div class="wrap">
+  <div class="sec-head"><div><div class="rule"></div><h2>Mission log</h2></div><p>Ten objectives for 48 hours. Tick them off together.</p></div>
+  <div class="loggrid">
+    <div class="panel book">
+      <span class="mono" id="logcount">0 of 10 complete</span>
+      <div class="meter"><i id="logbar"></i></div>
+      <div id="loglist"></div>
+    </div>
+    <div class="panel whale">
+      <span class="mono">Whales spotted</span>
+      <span class="count metal" id="whales">0</span>
+      <div class="row"><button class="btn" id="whale-add" type="button">Thar she blows</button><button class="btn line" id="whale-undo" type="button">Undo</button></div>
+      <p class="rate" style="justify-content:center;margin-top:0">A spout counts. A breach counts double in spirit.</p>
+    </div>
+  </div>
+</div></section>
+
 <section id="book"><div class="wrap">
   <div class="sec-head"><div><div class="rule"></div><h2>Reservations</h2></div><p>Holiday week fills fast. This list follows the picks above; tick each one as it's confirmed.</p></div>
   <div class="panel book" id="booklist"></div>
@@ -335,7 +543,7 @@ html.print #essentials{break-inside:avoid}
       <li><b>Arrival:</b> pre-book a private transfer from SJD. Uber pickups at arrivals are unreliable; an airport taxi runs about $75–100, a shared shuttle $25–35 each.</li>
       <li><b>Around town:</b> Uber works everywhere in Cabo and is cheaper than taxis, roughly $10–20 a ride from the Pacific side.</li>
       <li><b>Departure:</b> Uber to the airport is fine. Allow a cushion for a driver cancellation.</li>
-      <li><b>Cash:</b> small bills, pesos or dollars, for the water taxi, the Solmar tip box and street tacos.</li>
+      <li><b>Cash:</b> small bills, pesos or dollars, for the water taxi, the Solmar tip box and street tacos. About 20 pesos to the dollar.</li>
     </ul></div>
     <div class="panel"><h3>Pack for it</h3><ul>
       <li><b>Summit:</b> real sneakers with grip. The last stretch of Solmar is a hands-on scramble. No sandals.</li>
@@ -351,7 +559,7 @@ html.print #essentials{break-inside:avoid}
       <li><b>Monday</b> turns cloudy with a 10% chance of a shower. Nothing to plan around.</li>
     </ul></div>
   </div>
-  <div class="panel" style="margin-top:18px">
+  <div class="panel" id="leavepanel" style="margin-top:18px">
     <h3>Monday: when to leave for the airport</h3>
     <div class="depart">
       <div><label class="mono" for="flight-time" style="display:block;margin-bottom:6px">Flight departs SJD at</label><input type="time" id="flight-time"></div>
@@ -370,6 +578,15 @@ html.print #essentials{break-inside:avoid}
     <div><span class="mono">State Department · Consular Affairs</span><a class="big" href="tel:+18884074747">+1 888 407 4747</a><p>Lost passport, arrest, medical emergency abroad.</p></div>
     <div><span class="mono">U.S. Consular Agency · Los Cabos</span><span class="big" style="font-size:16px;line-height:1.35">Tiendas de Palmilla, Local B221</span><p>Carretera Transpeninsular Km 27.5, San José del Cabo. By appointment.</p></div>
     <div><span class="mono">At the resort</span><span class="big" style="font-size:16px;line-height:1.35">Dial the front desk</span><p>They dispatch the on-call doctor and security faster than any outside line.</p></div>
+  </div>
+  <div class="sec-head" style="margin:30px 0 0"><div><h2 style="font-size:19px">Local numbers · Cabo San Lucas</h2></div><p>From a U.S. phone, dial +52 first. Numbers as listed by the Los Cabos tourism board.</p></div>
+  <div class="team" style="margin-top:18px">
+    <div><strong>Tourist Police</strong><span>Policía Turística</span><a href="tel:+526241433977">+52 624 143 3977</a></div>
+    <div><strong>Red Cross ambulance</strong><span>Cruz Roja. Also 065 from a local line</span><a href="tel:+526241433300">+52 624 143 3300</a></div>
+    <div><strong>Fire station</strong><span>Bomberos</span><a href="tel:+526241433577">+52 624 143 3577</a></div>
+    <div><strong>U.S. Consular Agency</strong><span>Los Cabos office line</span><a href="tel:+526241433566">+52 624 143 3566</a></div>
+    <div><strong>State Police</strong><span>Policía Estatal</span><a href="tel:+526241430296">+52 624 143 0296</a></div>
+    <div><strong>Canadian Consulate</strong><span>Los Cabos office line</span><a href="tel:+526241424333">+52 624 142 4333</a></div>
   </div>
   <div class="sec-head" style="margin:30px 0 0"><div><h2 style="font-size:19px">AeroAssist home base</h2></div><p>The team in Phoenix. If either of you can't be reached, start with Vibhu.</p></div>
   <div class="team">
@@ -485,7 +702,7 @@ var PLAN=[
 var WISHES=['Spa hour','Street tacos run','Tequila tasting','Snorkeling','Marina shopping','More pool time','Dancing downtown','Sunrise photos'];
 
 /* ---- state ---- */
-var KEY='cabo48.v1',state={pick:{},wish:[],note:'',booked:{},flight:''};
+var KEY='cabo48.v1',state={pick:{},wish:[],note:'',booked:{},flight:'',log:{},whales:0,rate:0};
 try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){for(var k in state)if(s[k]!=null)state[k]=s[k]}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function picked(key){var c=CHOICES[key],id=state.pick[key]||c.def;for(var i=0;i<c.options.length;i++)if(c.options[i].id===id)return c.options[i];return c.options[0]}
@@ -574,16 +791,62 @@ function all(){renderDays();renderStrip();renderBook();renderSummary()}
 renderWish();all();renderLeave();
 if(!PRINT){tick();setInterval(function(){tick();renderStrip()},60000)}
 
+
+/* ---- map ---- */
+var PINS=[{"id": "home", "n": 1, "name": "Home base, Diamante side", "note": "The resort, next door to Nobu. Pacific beach: look, don't swim.", "q": "Nobu Hotel Los Cabos"}, {"id": "farallon", "n": 2, "name": "El Farallón", "note": "Saturday sunset and dinner on the cliff, Waldorf Astoria Pedregal.", "q": "El Farallon Waldorf Astoria Los Cabos Pedregal"}, {"id": "solmar", "n": 3, "name": "Mt. Solmar trailhead", "note": "Sunday 7:45 AM. The gate at the dog training camp opens at 8:00.", "q": "Dog Training Camp Cabo San Lucas"}, {"id": "marina", "n": 4, "name": "Marina check-in", "note": "Whale boats and the sunset sail leave from here.", "q": "Cabo Adventures Cabo San Lucas marina"}, {"id": "medano", "n": 5, "name": "Medano Beach", "note": "Sunday brunch on the sand, water taxis, the swimmable beach.", "q": "The Office on the Beach Cabo San Lucas"}, {"id": "arch", "n": 6, "name": "The Arch and Lover's Beach", "note": "Land's End. Reach it by water taxi or whale boat.", "q": "El Arco de Cabo San Lucas"}, {"id": "monalisa", "n": 7, "name": "Sunset Monalisa", "note": "The other Saturday dinner pick, facing the Arch across the bay.", "q": "Sunset Monalisa Cabo San Lucas"}, {"id": "migrino", "n": 8, "name": "Migriño dunes", "note": "Sunday golden hour by UTV: desert trails down to an empty beach.", "q": "Migriño Beach Baja California Sur"}, {"id": "canyon", "n": 9, "name": "Wild Canyon", "note": "Ziplines, UTVs and camels, Km 19.5 on the corridor.", "q": "Wild Canyon Adventures Los Cabos"}, {"id": "sjd", "n": 10, "name": "SJD airport", "note": "Los Cabos International. About 45 minutes from home base.", "q": "Los Cabos International Airport"}, {"id": "consul", "n": 11, "name": "U.S. Consular Agency", "note": "Tiendas de Palmilla, Km 27.5, San José del Cabo.", "q": "US Consular Agency Los Cabos Tiendas de Palmilla"}];
+function pinById(id){for(var i=0;i<PINS.length;i++)if(PINS[i].id===id)return PINS[i]}
+function showPin(id){var p=pinById(id);if(!p)return;
+  [].forEach.call(document.querySelectorAll('.chart .pin'),function(g){g.classList.toggle('on',g.getAttribute('data-pin')===id)});
+  [].forEach.call(document.querySelectorAll('#legendlist button'),function(b){b.setAttribute('aria-pressed',b.dataset.pin===id)});
+  document.getElementById('pincard').innerHTML='<span class="mono" style="color:var(--gold)">Stop '+p.n+'</span><strong>'+esc(p.name)+'</strong><p>'+esc(p.note)+'</p><p><a target="_blank" rel="noopener" href="'+m(p.q)+'">Open in Maps</a></p>'}
+(function(){var h='';PINS.forEach(function(p){h+='<li><button type="button" id="leg-'+p.id+'" data-pin="'+p.id+'" aria-pressed="false"><b>'+p.n+'</b><span>'+esc(p.name)+'</span></button></li>'});document.getElementById('legendlist').innerHTML=h})();
+
+/* ---- money ---- */
+var BASE_RATE=20.05,usd=document.getElementById('fx-usd'),mxn=document.getElementById('fx-mxn'),rateIn=document.getElementById('fx-rate'),bill=document.getElementById('tip-bill');
+function num(v){var n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:0}
+function rate(){var r=num(rateIn.value);return r>0?r:BASE_RATE}
+function f0(n){return Math.round(n).toLocaleString('en-US')}
+function f2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function cheat(){var r=rate(),h='';[5,10,20,50,100].forEach(function(d){h+='<div><b>$'+d+'</b><span>'+f0(d*r)+' pesos</span></div>'});
+  [100,200,500,1000,2000].forEach(function(x){h+='<div><b>'+f0(x)+' pesos</b><span>$'+f2(x/r)+'</span></div>'});document.getElementById('cheat').innerHTML=h}
+function tips(){var b=num(bill.value),r=rate(),h='';[15,20].forEach(function(pc){var t=b*pc/100;h+='<div><b>'+pc+'%</b><strong>'+f0(t)+' pesos tip</strong><span>Total '+f0(b+t)+' pesos, about $'+f2((b+t)/r)+'</span></div>'});document.getElementById('tiprows').innerHTML=h}
+function fromUsd(){mxn.value=usd.value===''?'':f0(num(usd.value)*rate())}
+function fromMxn(){usd.value=mxn.value===''?'':f2(num(mxn.value)/rate())}
+if(state.rate>0)rateIn.value=state.rate;
+usd.addEventListener('input',fromUsd);mxn.addEventListener('input',fromMxn);bill.addEventListener('input',tips);
+rateIn.addEventListener('input',function(){state.rate=num(rateIn.value);save();fromUsd();cheat();tips()});
+fromUsd();cheat();tips();
+try{var ac=new AbortController();setTimeout(function(){ac.abort()},5000);fetch('https://open.er-api.com/v6/latest/USD',{signal:ac.signal}).then(function(r){return r.json()}).then(function(j){var v=j&&j.rates&&j.rates.MXN;if(v>5&&v<100&&!(state.rate>0)){BASE_RATE=Math.round(v*100)/100;rateIn.value=BASE_RATE;document.getElementById('fx-asof').textContent='· live rate, updated '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})+'. Edit it to match the rate you are quoted.';fromUsd();cheat();tips()}}).catch(function(){})}catch(e){}
+
+/* ---- phrases ---- */
+var PHRASES=[['Hola, buenos días','Hello, good morning'],['Gracias, muy amable','Thank you, very kind'],['Una mesa para dos, por favor','A table for two, please'],['Dos margaritas, por favor','Two margaritas, please'],['La cuenta, por favor','The check, please'],['¿Aceptan tarjeta?','Do you take cards?'],['¿Cuánto cuesta?','How much is it?'],['¿Dónde está el baño?','Where is the restroom?'],['¡Salud!','Cheers!'],['Todo estuvo delicioso','Everything was delicious'],['Necesito ayuda','I need help'],['Llame a un médico, por favor','Please call a doctor']];
+var canSpeak=!PRINT&&('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+(function(){var h='';PHRASES.forEach(function(p,i){h+='<li><strong lang="es">'+esc(p[0])+'</strong><span>'+esc(p[1])+'</span>'+(canSpeak?'<button type="button" class="say" id="say-'+i+'" data-say="'+i+'" aria-label="Hear it: '+esc(p[0])+'">Hear it</button>':'')+'</li>'});document.getElementById('phrases').innerHTML=h})();
+
+/* ---- mission log ---- */
+var LOG=['Toast the first sunset, Saturday at 5:47','Eat a fish that was swimming this morning','Stand on the summit of Mt. Solmar','See a humpback breach','Touch two seas at Lover\'s Beach','Find the sea lions at Land\'s End','Drive the dunes, then swap seats','Eat a taco that costs less than the Uber there','Black cod with miso at Nobu','Watch a sunrise from the sand'];
+function renderLog(){var h='',n=0;LOG.forEach(function(t,i){var on=!!state.log[i];if(on)n++;h+='<label for="log-'+i+'"><input type="checkbox" id="log-'+i+'" data-log="'+i+'"'+(on?' checked':'')+'><div><strong>'+esc(t)+'</strong></div></label>'});
+  document.getElementById('loglist').innerHTML=h;document.getElementById('logcount').textContent=n+' of '+LOG.length+' complete'+(n===LOG.length?'. Mission accomplished.':'');document.getElementById('logbar').style.width=(n/LOG.length*100)+'%'}
+function renderWhales(){document.getElementById('whales').textContent=state.whales}
+renderLog();renderWhales();
+document.getElementById('whale-add').addEventListener('click',function(){state.whales++;save();renderWhales()});
+document.getElementById('whale-undo').addEventListener('click',function(){if(state.whales>0){state.whales--;save();renderWhales()}});
+
 /* ---- events ---- */
 document.addEventListener('click',function(e){
   var o=e.target.closest&&e.target.closest('.opt');
   if(o){state.pick[o.dataset.key]=o.dataset.id;save();all();var f=document.getElementById(o.id);if(f)f.focus({preventScroll:true});return}
+  var pin=e.target.closest&&e.target.closest('[data-pin]');
+  if(pin){showPin(pin.getAttribute('data-pin'));return}
+  var sy=e.target.closest&&e.target.closest('[data-say]');
+  if(sy&&canSpeak){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(PHRASES[+sy.dataset.say][0]);u.lang='es-MX';u.rate=.9;speechSynthesis.speak(u)}catch(err){}return}
   var w=e.target.closest&&e.target.closest('[data-wish]');
   if(w){var v=w.dataset.wish,i=state.wish.indexOf(v);if(i>-1)state.wish.splice(i,1);else state.wish.push(v);w.setAttribute('aria-pressed',i===-1);save();renderSummary();return}
 });
 document.addEventListener('change',function(e){
   if(e.target.dataset&&e.target.dataset.book){state.booked[e.target.dataset.book]=e.target.checked;save()}
   if(e.target.id==='flight-time'){state.flight=e.target.value;save();renderLeave()}
+  if(e.target.dataset&&e.target.dataset.log){state.log[e.target.dataset.log]=e.target.checked;save();renderLog();var lf=document.getElementById(e.target.id);if(lf)lf.focus({preventScroll:true})}
 });
 var note=document.getElementById('note');note.value=state.note;
 note.addEventListener('input',function(){state.note=note.value;save();renderSummary()});
@@ -598,6 +861,7 @@ document.getElementById('send').addEventListener('click',function(){
 var armed=0;document.getElementById('reset').addEventListener('click',function(){
   if(!armed){armed=1;this.textContent='Tap again to clear';var b=this;setTimeout(function(){armed=0;b.textContent='Start over'},4000);return}
   armed=0;this.textContent='Start over';state.pick={};state.wish=[];state.note='';note.value='';save();renderWish();all();toast.textContent='Back to the original plan.'});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('pin')){e.preventDefault();showPin(e.target.getAttribute('data-pin'))}});
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 })();
 </script>
