@@ -271,7 +271,7 @@ html.print #essentials{break-inside:avoid}
   <div class="print-only cover-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 200" role="img" aria-label="AeroAssist"><defs><linearGradient id="aag2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8912F"/><stop offset=".45" stop-color="#E2BE72"/><stop offset="1" stop-color="#F7E9BB"/></linearGradient></defs><path transform="translate(0,0) scale(1)" fill="url(#aag2)" fill-rule="evenodd" d="M127.88 152.62 L148.62 199.88 L185.88 199.88 L163.50 152.50 Z M57.75 152.62 L22.12 152.50 L0.00 199.88 L37.12 199.88 Z M92.62 0.88 L36.12 122.00 L36.62 122.62 L71.50 123.00 L58.88 152.12 L126.62 152.25 L126.88 151.00 L114.25 123.12 L148.62 122.62 L149.25 121.50 Z M92.38 76.88 L93.88 78.12 L113.75 121.75 L113.38 122.62 L72.00 122.25 Z"/></svg><b>AERO<span>ASSIST</span> INDUSTRIES</b></div>
   <p class="mono">Flight plan CABO-48 · SJD · 22.89°N 109.92°W</p>
   <h1>Cabo,<br><span class="metal">48 hours.</span></h1>
-  <p class="lede"><b>Sarvesh + Riley.</b> Saturday, January 2 to Monday, January 4, 2027. A summit at sunrise, humpbacks at noon, dunes at golden hour and two dinners worth dressing for. Riley, the cards marked <b>Your call</b> are yours: tap one and the whole plan rebuilds around it.</p>
+  <p class="lede"><b>Sarvesh + Riley.</b> Friday, January 1 is open. Cabo runs Saturday, January 2 to Monday, January 4, 2027: a summit at sunrise, humpbacks at noon, dunes at golden hour and two dinners worth dressing for. Riley, the cards marked <b>Your call</b> are yours: tap one and the whole plan rebuilds around it.</p>
   <div class="status"><span class="pill" id="countdown"><i></i><span>Wheels down Saturday, 12:00 PM</span></span><span class="mono" id="localtime"></span></div>
 </div>
   <svg class="arch" viewBox="0 0 760 300" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
@@ -384,7 +384,7 @@ html.print #essentials{break-inside:avoid}
 
 <footer><div class="wrap">
   <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 200" role="img" aria-label="AeroAssist"><defs><linearGradient id="aag3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8912F"/><stop offset=".45" stop-color="#E2BE72"/><stop offset="1" stop-color="#F7E9BB"/></linearGradient></defs><path transform="translate(0,0) scale(1)" fill="url(#aag3)" fill-rule="evenodd" d="M127.88 152.62 L148.62 199.88 L185.88 199.88 L163.50 152.50 Z M57.75 152.62 L22.12 152.50 L0.00 199.88 L37.12 199.88 Z M92.62 0.88 L36.12 122.00 L36.62 122.62 L71.50 123.00 L58.88 152.12 L126.62 152.25 L126.88 151.00 L114.25 123.12 L148.62 122.62 L149.25 121.50 Z M92.38 76.88 L93.88 78.12 L113.75 121.75 L113.38 122.62 L72.00 122.25 Z"/></svg><b>AERO<span>ASSIST</span> INDUSTRIES</b></a>
-  <span class="mono">Flight plan CABO-48 · Jan 2–4, 2027 · <a href="Cabo-48-AeroAssist.pdf">Download the PDF</a> · Add to Home Screen to keep it as an app</span>
+  <span class="mono">Flight plan CABO-48 · Jan 1–4, 2027 · <a href="Cabo-48-AeroAssist.pdf">Download the PDF</a> · Add to Home Screen to keep it as an app</span>
 </div></footer>
 
 <script>
@@ -453,7 +453,10 @@ var CHOICES={
  ]}
 };
 var PLAN=[
- {n:'01',date:'Saturday, January 2',title:'Wheels down, then the cliff',sub:'Arrive, exhale, and be somewhere spectacular by sunset.',stops:[
+ {n:'00',k:-1,date:'Friday, January 1',title:'Open day',sub:'Nothing scheduled.',stops:[
+  {t:'',h:'No plans',p:'Today is open. Nothing is booked and nothing is on the clock; each of you decides your own day. The flight plan starts tomorrow at noon.',chips:['Decide individually']}
+ ]},
+ {n:'01',k:0,date:'Saturday, January 2',title:'Wheels down, then the cliff',sub:'Arrive, exhale, and be somewhere spectacular by sunset.',stops:[
   {t:'12:00',s:'Land at SJD',h:'Land at SJD',p:'Immigration and bags take 45 minutes on a holiday Saturday. After customs you walk through a hall of people offering rides and tours. Keep walking; your driver is outside holding a sign.',chips:['Pre-booked private transfer'],fixed:1},
   {t:'13:00',h:'Transfer to the Pacific side',p:'About 45 minutes on the toll road, 34 miles, past the whole corridor. First look at the ocean comes around the halfway mark.',chips:['45 min','34 miles']},
   {t:'14:00',s:'Check in',h:'Check in and drop everything',p:'Swimsuits on, first drink by the pool, a light late lunch. Keep it light; dinner is the event. Book Sunday\'s spa slot at the desk if that is the pick.',chips:['Resort, Diamante side']},
@@ -461,7 +464,7 @@ var PLAN=[
   {choice:'dinner'},
   {t:'21:00',h:'Nightcap under the stars',p:'Uber home, fire pit, one last drink. Alarm set: tomorrow starts before sunrise if the summit is on.',chips:['Sunrise tomorrow 7:01 AM']}
  ]},
- {n:'02',date:'Sunday, January 3',title:'Summit, whales, dunes',sub:'The full adventure day. Mountain before breakfast, ocean at noon, desert at dusk.',stops:[
+ {n:'02',k:1,date:'Sunday, January 3',title:'Summit, whales, dunes',sub:'The full adventure day. Mountain before breakfast, ocean at noon, desert at dusk.',stops:[
   {t:'06:45',h:'Sunrise coffee',p:'The sun comes up at 7:01. Coffee on the terrace, sneakers on.',chips:['68°F at dawn']},
   {choice:'morning'},
   {t:'10:15',s:'Brunch, Medano',h:'Brunch with your feet in the sand',p:'Medano Beach, the swimmable one. The Office on the Beach is the classic: tables right on the sand, chilaquiles, fresh juice, the Arch off to the right. Ten minutes from the Solmar trailhead.',chips:['Medano Beach','Walk to the water taxis'],map:'The Office on the Beach Cabo San Lucas'},
@@ -472,7 +475,7 @@ var PLAN=[
   {t:'20:00',s:'Nobu',h:'Dinner at Nobu Los Cabos',p:'The last-night table. Let the kitchen drive: omakase, the black cod with miso, and whatever the chef is doing with Baja seafood that week.',chips:['Dinner daily 5–11 PM','Reserve ahead','5 min from the resort'],map:'Nobu Hotel Los Cabos',dinner2:1},
   {t:'22:00',h:'Fire pit',p:'No plans. The Pacific is loud here at night; that is the point.',chips:[]}
  ]},
- {n:'03',date:'Monday, January 4',title:'Last light',sub:'One more sunrise, then home.',stops:[
+ {n:'03',k:2,date:'Monday, January 4',title:'Last light',sub:'One more sunrise, then home.',stops:[
   {t:'06:45',s:'Beach walk',h:'Sunrise walk on the beach',p:'Empty sand, 7:01 sunrise behind you, and in January the whales pass close enough to see spouts from shore. Walk it, don\'t swim it.',chips:['Sunrise 7:01 AM']},
   {t:'08:00',h:'Long breakfast',p:'The slow one. Order too much.',chips:[]},
   {t:'09:30',s:'Check out',h:'Pack and check out',p:'Bags to the bell desk. If the flight is later in the day, keep the pool until it is time.',chips:['Leave 4 hours before takeoff']},
@@ -498,7 +501,7 @@ function stopHTML(s,day){
   var key=s.choice,o=key?picked(key):s,h=o.h,p=o.p,chips=(o.chips||[]).slice();
   /* if Saturday is Nobu, Sunday's dinner becomes El Farallón */
   if(s.dinner2&&picked('dinner').id==='nobu-sat'){var f=CHOICES.dinner.options[0];h='Dinner on the cliff at El Farallón';p=f.p.replace('Get there for the 5:47 sunset with a drink in hand, then sit down around 6:15. ','');chips=f.chips.slice();o={t:s.t,map:f.map}}
-  var html='<div class="stop"><time>'+t12(o.t||s.t)+'</time><div><h4>'+esc(h)+'</h4><p>'+esc(p)+'</p><div class="chips">';
+  var html='<div class="stop"><time>'+((o.t||s.t)?t12(o.t||s.t):'OPEN')+'</time><div><h4>'+esc(h)+'</h4><p>'+esc(p)+'</p><div class="chips">';
   chips.forEach(function(c){html+='<span class="chip">'+esc(c)+'</span>'});
   if(o.map&&!PRINT)html+='<a class="chip" target="_blank" rel="noopener" href="'+m(o.map)+'">Open in Maps</a>';
   html+='</div></div>';
@@ -526,7 +529,7 @@ function renderStrip(){
   [[5.78,'SUNSET 5:47'],[19.02,'SUNRISE 7:01'],[29.8,'SUNSET 5:48'],[43.02,'SUNRISE 7:01']].forEach(function(s){html+='<div class="sun" style="left:'+pct(s[0])+'">'+s[1]+'</div>'});
   var i=0,LANES=[[78,0,0],[122,0,0],[54,64,36],[146,112,36]];PLAN.forEach(function(d,di){d.stops.forEach(function(s){var o=s.choice?picked(s.choice):s;var name=s.choice?o.name:s.s;
     if(!name)return;if(s.dinner2&&picked('dinner').id==='nobu-sat')name='El Farallón';
-    var h=hrs(di,o.t||s.t),L=LANES[i++%4];
+    var h=hrs(d.k,o.t||s.t),L=LANES[i++%4];
     html+='<div class="ev'+(s.choice?' pick':'')+(h>41?' end':'')+'" style="left:'+pct(h)+'"><i></i>'+(L[2]?'<u style="top:'+L[1]+'px;height:'+L[2]+'px"></u>':'')+'<span style="top:'+L[0]+'px">'+esc(name)+'</span></div>'})});
   var now=(Date.now()-utc(0,'12:00'))/36e5;if(now>=0&&now<=48)html+='<div class="now" style="left:'+pct(now)+'"><b>NOW</b></div>';
   el.innerHTML=html}
