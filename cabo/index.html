@@ -107,7 +107,7 @@ section{padding-block:44px}
 .stop h4{margin:0 0 4px;font-family:var(--f-display);font-size:17px;font-weight:600;color:var(--white);letter-spacing:.01em}
 .stop p{max-width:68ch}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;color:var(--mist);border:1px solid var(--edge-2);padding:3px 8px;white-space:nowrap}
+.chip{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;color:var(--mist);border:1px solid var(--edge-2);padding:3px 8px;max-width:100%}
 a.chip{color:var(--gold);border-color:var(--edge-gold)}
 a.chip:hover{background:rgba(226,190,114,.1)}
 .call{grid-column:2;margin-top:14px;border:1px solid var(--edge-gold);background:linear-gradient(180deg,rgba(226,190,114,.07),rgba(226,190,114,.02));padding:12px 14px 14px;min-width:0}
@@ -174,6 +174,26 @@ footer{border-top:1px solid var(--edge);padding-block:26px 40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 footer svg{height:20px;width:auto}
 .print-only{display:none}
+/* plan: day chips + now marker */
+.daychips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.daychips a{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);border:1px solid var(--edge-2);padding:7px 12px}
+.daychips a:hover{border-color:var(--gold);color:var(--gold-hi)}
+.daychips a.today{background:var(--gold-grad);color:var(--on-gold);border-color:transparent}
+.day{scroll-margin-top:70px}
+.stop.is-now{box-shadow:inset 3px 0 0 var(--signal);padding-left:14px;background:linear-gradient(90deg,rgba(91,237,226,.07),transparent 60%)}
+.nowtag{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:#05252a;background:var(--signal);padding:2px 7px;margin-left:10px;vertical-align:3px}
+/* budget */
+.budget{margin-top:18px}
+.budget table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.budget td{padding:8px 0;border-bottom:1px solid var(--edge);vertical-align:top}
+.budget td:last-child{text-align:right;white-space:nowrap;color:var(--white);font-family:var(--f-mono);font-size:12.5px;padding-left:12px}
+.budget tr:last-child td{border-bottom:0;font-family:var(--f-display);font-size:16px;font-weight:700;color:var(--gold-hi)}
+.budget small{color:var(--dim);display:block;font-size:12px}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:start}
+.pc-grid .postcard-out{margin:0;max-width:300px}
+.wxlive{color:var(--signal)}
+@media (max-width:860px){.pc-grid{grid-template-columns:minmax(0,1fr)}.pc-grid .postcard-out{margin:0 auto}}
+
 /* whose phone + inbox */
 .whosheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:min(460px,calc(100% - 32px));background:var(--hull-2);border:1px solid var(--edge-gold);box-shadow:0 30px 70px -20px rgba(0,0,0,.9);padding:16px 18px;display:grid;gap:10px}
 .whosheet strong{font-family:var(--f-display);font-size:16px;color:var(--white);font-weight:600}
@@ -416,7 +436,7 @@ html.print{--deep:#FFFFFF;--hull:#F6F7F9;--hull-2:#EEF0F3;--hull-3:#E3E6EA;--edg
 @page{size:Letter;margin:.55in 0 .6in 0}
 @page:first{margin-top:0}
 html.print body{font-size:10.4pt;line-height:1.5}
-html.print #gadgets,html.print .whosheet,html.print .inbox,html.print #now,html.print .tabbar,html.print .driver,html.print .progress,html.print #ics-row,html.print .packbox input,html.print #tools,html.print #log,html.print .pincard,html.print .maprow,html.print .say,html.print .stars,html.print .fluke,html.print .bar,html.print .nav,html.print #timeline,html.print #picks,html.print .call,html.print .status,html.print .depart,html.print .book input,html.print footer{display:none}
+html.print .daychips,html.print #budget,html.print .nowtag,html.print #gadgets,html.print .whosheet,html.print .inbox,html.print #now,html.print .tabbar,html.print .driver,html.print .progress,html.print #ics-row,html.print .packbox input,html.print #tools,html.print #log,html.print .pincard,html.print .maprow,html.print .say,html.print .stars,html.print .fluke,html.print .bar,html.print .nav,html.print #timeline,html.print #picks,html.print .call,html.print .status,html.print .depart,html.print .book input,html.print footer{display:none}
 html.print .print-only{display:block}
 html.print .wrap{max-width:none;padding:0}
 html.print .hero{background:#0A0E15;border:0;margin:0;padding:34pt 36pt 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}
@@ -571,6 +591,7 @@ html.print #local{break-inside:avoid}
 
 <section id="plan" style="padding-top:0"><div class="wrap">
   <div class="sec-head"><div><div class="rule"></div><h2>Hour by hour</h2></div><p>Times are Cabo local (Mountain Standard, same as Phoenix). Uber times are from the resort unless noted.</p></div>
+  <nav class="daychips" id="daychips" aria-label="Jump to a day"></nav>
   <div id="days"></div>
   <div class="maprow" id="ics-row"><button class="btn line" id="ics" type="button">Add the plan to my calendar</button><span>Adds every stop with your current picks. Re-add it if the picks change.</span></div>
 </div></section>
@@ -631,11 +652,12 @@ html.print #local{break-inside:avoid}
     <div class="panel">
       <h3>Forecast</h3>
       <div class="wx">
-        <div><span class="mono">Sat Jan 2</span><b>80° <small>/ 71°F</small></b><span>Clear. Sunset 5:47 PM.</span></div>
-        <div><span class="mono">Sun Jan 3</span><b>78° <small>/ 68°F</small></b><span>Clear. Gusts to 15 mph on the water.</span></div>
-        <div><span class="mono">Mon Jan 4</span><b>76° <small>/ 68°F</small></b><span>Clouds, 10% chance of a shower.</span></div>
+        <div data-d="2027-01-02"><span class="mono">Sat Jan 2</span><b>80° <small>/ 71°F</small></b><span>Clear. Sunset 5:47 PM.</span></div>
+        <div data-d="2027-01-03"><span class="mono">Sun Jan 3</span><b>78° <small>/ 68°F</small></b><span>Clear. Gusts to 15 mph on the water.</span></div>
+        <div data-d="2027-01-04"><span class="mono">Mon Jan 4</span><b>76° <small>/ 68°F</small></b><span>Clouds, 10% chance of a shower.</span></div>
       </div>
-      <p class="rate">Highs and overnight lows, pulled Friday, January 1. The moon is a thin waning crescent all three nights and rises before dawn, so evenings are dark: good for stars from the fire pit.</p>
+      <p class="rate wxlive" id="wx-now" hidden></p>
+      <p class="rate" id="wx-note">Highs and overnight lows, pulled Friday, January 1. The moon is a thin waning crescent all three nights and rises before dawn, so evenings are dark: good for stars from the fire pit.</p>
     </div>
     </div>
     <div class="panel wide">
@@ -650,28 +672,35 @@ html.print #local{break-inside:avoid}
   <div class="gadgets">
     <div class="panel">
       <h3>Find me</h3>
-      <div class="gps-head"><button class="btn" id="gps-btn" type="button">Find me on the chart</button><span class="gps-read" id="gps-read" role="status">GPS works with no signal.</span></div>
+      <div class="gps-head"><button class="btn" id="gps-btn" type="button">Find me on the chart</button><button class="btn line" id="gps-send" type="button" hidden>Send my location</button></div>
+      <p class="gps-read" id="gps-read" role="status" style="margin-top:12px">GPS works with no signal.</p>
       <div class="gps-stats"><div><span class="mono">Speed</span><b id="gps-speed">0 mph</b></div><div><span class="mono">Top speed</span><b id="gps-top">0 mph</b></div><div><span class="mono">Accuracy</span><b id="gps-acc">n/a</b></div></div>
       <ul class="range" id="range"></ul>
     </div>
-    <div class="panel">
-      <h3>Sun dial</h3>
-      <svg class="dial" id="dial" viewBox="0 0 300 176" role="img" aria-label="Sun position over Cabo today"></svg>
-    </div>
-    <div class="panel">
-      <h3>The deciding coin</h3>
-      <div class="cointable">
-        <div class="coin" id="coin"><div class="face heads"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 200" role="img" aria-label="AeroAssist"><defs><linearGradient id="aag4" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8912F"/><stop offset=".45" stop-color="#E2BE72"/><stop offset="1" stop-color="#F7E9BB"/></linearGradient></defs><path transform="translate(0,0) scale(1)" fill="url(#aag4)" fill-rule="evenodd" d="M127.88 152.62 L148.62 199.88 L185.88 199.88 L163.50 152.50 Z M57.75 152.62 L22.12 152.50 L0.00 199.88 L37.12 199.88 Z M92.62 0.88 L36.12 122.00 L36.62 122.62 L71.50 123.00 L58.88 152.12 L126.62 152.25 L126.88 151.00 L114.25 123.12 L148.62 122.62 L149.25 121.50 Z M92.38 76.88 L93.88 78.12 L113.75 121.75 L113.38 122.62 L72.00 122.25 Z"/></svg></div><div class="face tails">48</div></div>
-        <div class="coinresult" id="coinresult" role="status">Heads, Riley decides. Tails, Sarvesh.</div>
-        <button class="btn" id="coin-btn" type="button">Flip it</button>
+    <div class="toolcol">
+      <div class="panel">
+        <h3>Sun dial</h3>
+        <svg class="dial" id="dial" viewBox="0 0 300 176" role="img" aria-label="Sun position over Cabo today"></svg>
+      </div>
+      <div class="panel">
+        <h3>The deciding coin</h3>
+        <div class="cointable">
+          <div class="coin" id="coin"><div class="face heads"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 200" role="img" aria-label="AeroAssist"><defs><linearGradient id="aag4" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8912F"/><stop offset=".45" stop-color="#E2BE72"/><stop offset="1" stop-color="#F7E9BB"/></linearGradient></defs><path transform="translate(0,0) scale(1)" fill="url(#aag4)" fill-rule="evenodd" d="M127.88 152.62 L148.62 199.88 L185.88 199.88 L163.50 152.50 Z M57.75 152.62 L22.12 152.50 L0.00 199.88 L37.12 199.88 Z M92.62 0.88 L36.12 122.00 L36.62 122.62 L71.50 123.00 L58.88 152.12 L126.62 152.25 L126.88 151.00 L114.25 123.12 L148.62 122.62 L149.25 121.50 Z M92.38 76.88 L93.88 78.12 L113.75 121.75 L113.38 122.62 L72.00 122.25 Z"/></svg></div><div class="face tails">48</div></div>
+          <div class="coinresult" id="coinresult" role="status">Heads, Riley decides. Tails, Sarvesh.</div>
+          <button class="btn" id="coin-btn" type="button">Flip it</button>
+        </div>
       </div>
     </div>
-    <div class="panel">
+    <div class="panel" style="grid-column:1/-1">
       <h3>Postcard maker</h3>
-      <p style="font-size:13.5px">Pick a photo and it comes back framed as a Cabo 48 postcard. Press and hold the result to save it.</p>
-      <div class="field" style="margin-top:10px"><label for="pc-caption"><span class="mono">Caption</span><input class="txt" id="pc-caption" autocomplete="off" maxlength="34" value="Cabo, 48 hours."></label></div>
-      <div class="row"><span class="btn filebtn">Choose a photo<input type="file" id="pc-file" accept="image/*" aria-label="Choose a photo"></span><button class="btn line" id="pc-share" type="button" hidden>Save or share</button></div>
-      <img class="postcard-out" id="pc-out" alt="Your postcard" hidden>
+      <div class="pc-grid">
+        <div>
+          <p style="font-size:13.5px">Pick a photo and it comes back framed as a Cabo 48 postcard. Press and hold the result to save it.</p>
+          <div class="field" style="margin-top:10px"><label for="pc-caption"><span class="mono">Caption</span><input class="txt" id="pc-caption" autocomplete="off" maxlength="34" value="Cabo, 48 hours."></label></div>
+          <div class="row"><span class="btn filebtn">Choose a photo<input type="file" id="pc-file" accept="image/*" aria-label="Choose a photo"></span><button class="btn line" id="pc-share" type="button" hidden>Save or share</button></div>
+        </div>
+        <img class="postcard-out" id="pc-out" alt="Your postcard" hidden>
+      </div>
       <canvas id="pc-canvas" width="1080" height="1350" hidden></canvas>
     </div>
   </div>
@@ -730,6 +759,7 @@ html.print #local{break-inside:avoid}
 <section id="book"><div class="wrap">
   <div class="sec-head"><div><div class="rule"></div><h2>Reservations</h2></div><p>Holiday week fills fast. This list follows the picks above; tick each one as it's confirmed.</p></div>
   <div class="panel book" id="booklist"></div>
+  <div class="panel budget" id="budget" hidden><h3>Ballpark for two</h3><table id="budget-table"></table><p class="rate">Shown on Sarvesh's phone only. Built from the prices operators publish; it moves with the picks.</p></div>
 </div></section>
 
 <section id="essentials" style="padding-top:0"><div class="wrap">
@@ -847,9 +877,9 @@ var CHOICES={
    chips:['Open daily 3–10 PM','Resort casual','Set menu about MX$4,130 pp before drinks'],map:'El Farallon Waldorf Astoria Los Cabos Pedregal',
    book:{id:'b-farallon',label:'El Farallón, Saturday 6:15 PM for two',detail:'Ask for a cliff-edge table. +52 624 163 4300 or SJDWA.Restaurants@waldorfastoria.com',url:'https://www.opentable.com/el-farallon-the-resort-at-pedregal'}},
   {id:'monalisa',name:'Sunset Monalisa',blurb:'Terraces facing the Arch across the bay',t:'17:00',end:'20:00',h:'Sunset Monalisa, facing the Arch',
-   p:'Stepped terraces on the Sea of Cortez side with Land\'s End and the Arch straight across the bay. The sun drops behind the rocks while you eat. Mediterranean tasting menus. Arrive by 5:00 to be seated for the 5:47 sunset.',
-   chips:['Arrive 5:00 PM','Dressy','Uber about 25 min'],map:'Sunset Monalisa Cabo San Lucas',
-   book:{id:'b-monalisa',label:'Sunset Monalisa, Saturday 5:00 PM for two',detail:'Request a front-row terrace table.',url:m('Sunset Monalisa Cabo San Lucas'),cta:'Open in Maps'}},
+   p:'Stepped terraces on the Sea of Cortez side with Land\'s End and the Arch straight across the bay. The sun drops behind the rocks while you eat. The kitchen is modern Italian, with a tasting menu if you want the full run. Arrive by 5:00 to be seated for the 5:47 sunset.',
+   chips:['Open daily 4–10:30 PM','Smart casual','Km 6 on the corridor'],map:'Sunset Monalisa Cabo San Lucas',
+   book:{id:'b-monalisa',label:'Sunset Monalisa, Saturday 5:00 PM for two',detail:'Ask for the Ocean Terrace, front row, seated by 5:00.',url:'https://www.opentable.com/r/sunset-monalisa-cabo-san-lucas'}},
   {id:'nobu-sat',name:'Stay in at Nobu',blurb:'Five minutes away, zero logistics',t:'17:15',end:'20:30',h:'Sunset on the sand, then Nobu',
    p:'If the flight runs late or you would rather not move: watch the sun go into the Pacific from the beach in front of the resort, then walk into Nobu Los Cabos for omakase. Sunday\'s dinner then moves to El Farallón.',
    chips:['Dinner daily 5–11 PM','Reservations strongly recommended'],map:'Nobu Hotel Los Cabos',
@@ -866,9 +896,9 @@ var CHOICES={
  ]},
  midday:{label:'Sunday midday',hint:'Three ways onto the water.',def:'zodiac',options:[
   {id:'zodiac',name:'Whale safari by Zodiac',blurb:'Fast, low to the water, close to the action',t:'11:30',end:'13:45',h:'Humpbacks from a Zodiac',
-   p:'A small rigid inflatable, fast and right at water level, is the adventurous way to do this. Humpbacks are here from December 15 to April 15 and breach, tail-slap and travel with calves just outside the bay. Two hours on the water, past the Arch and the sea lion colony on the way out.',
-   chips:['2 hours','From about $76–109 pp','Check in at the marina'],map:'Cabo Adventures Cabo San Lucas marina',
-   book:{id:'b-zodiac',label:'Zodiac whale watching, Sunday around 11:30 AM for two',detail:'Cabo Adventures "Cabo Whale Watching" runs rigid inflatables, 2 hours. Confirm the exact departure when booking.',url:'https://www.cabo-adventures.com/en/tours/cabo-nature-and-wildlife'}},
+   p:'A small rigid inflatable, fast and right at water level, is the adventurous way to do this. Humpbacks are here from December 15 to April 15 and breach, tail-slap and travel with calves just outside the bay. Two hours on the water, past the Arch and the sea lion colony on the way out. The boat carries a hydrophone, so with luck you hear them sing.',
+   chips:['2 hours','From about $76–109 pp + $4 dock fee','Hydrophone on board'],map:'Cabo Adventures Cabo San Lucas marina',
+   book:{id:'b-zodiac',label:'Zodiac whale watching, Sunday around 11:30 AM for two',detail:'Cabo Adventures, 2 hours, check in at their marina office. Departure times are set when you book; ask for late morning.',url:'https://www.cabo-adventures.com/en/tour/whale-watching-in-cabo'}},
   {id:'cat',name:'Whales by catamaran',blurb:'Same whales, open bar, room to stretch out',t:'11:30',end:'14:15',h:'Humpbacks from a catamaran, glass in hand',
    p:'The smooth version: a sailing catamaran with appetizers and an open bar, two and a half hours out past the Arch looking for humpbacks. Less spray, more lounging on the net.',
    chips:['2.5 hours','From about $97–139 pp','Open bar'],map:'Cabo Adventures Cabo San Lucas marina',
@@ -881,8 +911,8 @@ var CHOICES={
  golden:{label:'Sunday golden hour',hint:'The last big one. Sunset is 5:48.',def:'dunes',options:[
   {id:'dunes',name:'Dunes by UTV',blurb:'Desert trails down to an empty Pacific beach',t:'15:30',end:'18:00',h:'Drive the Migriño dunes into the sunset',
    p:'North of the resort the desert runs straight into the ocean. Take a side-by-side through cactus arroyos and up over the dunes at Migriño, then out onto a beach with nobody on it as the light turns gold. One of you drives out, the other drives back.',
-   chips:['About 2 hours on the sand','Pacific side, close to the resort','Driver\'s license needed'],map:'Migriño Beach Baja California Sur',
-   book:{id:'b-dunes',label:'Migriño UTV tour, Sunday 3:30 PM, one double vehicle',detail:'Ask for the last departure of the day for sunset light, and for pickup from the Diamante side.',url:m('Migriño UTV tour Cabo San Lucas'),cta:'Find operators'}},
+   chips:['2 hours with a guide','Two-seat UTV about $270 + $25 park fee','Drivers 16 and up','Tequila tasting after'],map:'Cactus Tours Migriño Cabo San Lucas',
+   book:{id:'b-dunes',label:'Migriño UTV tour, Sunday 3:30 PM, one double vehicle',detail:'Cactus Tours runs it from Km 19.5 on the Todos Santos road and includes hotel pickup. Ask for the last departure of the day for sunset light.',url:'https://www.expedia.com/things-to-do/side-by-side-utv-adventure-in-los-cabos.a307588.activity-details'}},
   {id:'sail',name:'Sunset sail',blurb:'Sailboat, open bar, the Arch at dusk',t:'15:15',end:'18:30',h:'Sail past the Arch at sunset',
    p:'A 50-foot sailboat or catamaran, a bento box of appetizers for two and an open bar, out around Land\'s End while the sun goes down. In whale season there is a fair chance of a breach in the gold light. Stay downtown after the whale boat; check-in is 45 minutes before departure.',
    chips:['2.5 hours','$83–119 pp + $4 dock fee','Max 16 on the sailboat'],map:'Cabo Adventures Cabo San Lucas marina',
@@ -958,11 +988,17 @@ function stopHTML(s,day){
     html+='</div>'}
   return html+'</div>'}
 
+var DAYIDS=['day-fri','day-sat','day-sun','day-mon'],lastCur=-1;
+function curAt(){var now=Date.now(),c=0;if(PRINT||now>=utc(2,'12:00'))return 0;schedule().forEach(function(e){if(e.at<=now)c=e.at});return c}
 function renderDays(){
-  var out='';PLAN.forEach(function(d,i){
-    out+='<article class="day"><div class="day-head"><span class="num metal">'+d.n+'</span><h3>'+esc(d.title)+'</h3><p><span class="mono" style="color:var(--gold)">'+esc(d.date)+'</span><br>'+esc(d.sub)+'</p></div><div class="stops">';
-    d.stops.forEach(function(s){out+=stopHTML(s,i)});out+='</div></article>'});
-  document.getElementById('days').innerHTML=out}
+  var out='',chips='',cur=curAt(),started=!PRINT&&Date.now()>=utc(0,'00:00'),today=Math.floor((Date.now()-utc(0,'00:00'))/864e5);lastCur=cur;
+  PLAN.forEach(function(d,i){
+    if(d.k<0&&started)return;
+    chips+='<a href="#'+DAYIDS[d.k+1]+'"'+(started&&d.k===today?' class="today"':'')+'>'+esc(d.date.split(',')[0].slice(0,3)+(d.k<0?' · open':' '+d.date.replace(/\D/g,'')))+'</a>';
+    out+='<article class="day" id="'+DAYIDS[d.k+1]+'"><div class="day-head"><span class="num metal">'+d.n+'</span><h3>'+esc(d.title)+'</h3><p><span class="mono" style="color:var(--gold)">'+esc(d.date)+'</span><br>'+esc(d.sub)+'</p></div><div class="stops">';
+    d.stops.forEach(function(s){var o=s.choice?picked(s.choice):s,t=o.t||s.t,h=stopHTML(s,i);
+      if(cur&&t&&utc(d.k,t)===cur)h=h.replace('<div class="stop">','<div class="stop is-now">').replace('</h4>','<span class="nowtag">NOW</span></h4>');out+=h});out+='</div></article>'});
+  document.getElementById('days').innerHTML=out;var dc=document.getElementById('daychips');if(dc)dc.innerHTML=chips}
 
 function renderStrip(){
   var el=document.getElementById('strip');if(!el)return;var W=48,pct=function(h){return (h/W*100)+'%'},html='';
@@ -1046,7 +1082,7 @@ function icsText(){function z(n){return ('0'+n).slice(-2)}
   L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
 
 /* ---- driver card ---- */
-var DRIVER={home:['','Take us to our resort'],farallon:['Waldorf Astoria Los Cabos Pedregal, restaurante El Farallón','El Farallón at Waldorf Astoria Pedregal'],solmar:['Dog Training Camp, Boulevard Paseo de la Marina','The Mt. Solmar trailhead at the dog training camp'],marina:['la Marina de Cabo San Lucas, oficina de Cabo Adventures','The marina, Cabo Adventures office'],medano:['Playa El Médano, restaurante The Office','Medano Beach, The Office on the Beach'],monalisa:['el restaurante Sunset Monalisa','Sunset Monalisa'],migrino:['Playa Migriño','Migriño Beach'],canyon:['Wild Canyon, Carretera Transpeninsular kilómetro 19.5','Wild Canyon, Km 19.5 on the corridor'],sjd:['el Aeropuerto Internacional de Los Cabos','Los Cabos International Airport'],consul:['la Agencia Consular de Estados Unidos, Tiendas de Palmilla, kilómetro 27.5','U.S. Consular Agency, Tiendas de Palmilla']};
+var DRIVER={home:['','Take us to our resort'],farallon:['Waldorf Astoria Los Cabos Pedregal, restaurante El Farallón','El Farallón at Waldorf Astoria Pedregal'],solmar:['Dog Training Camp, Boulevard Paseo de la Marina','The Mt. Solmar trailhead at the dog training camp'],marina:['la Marina de Cabo San Lucas, oficina de Cabo Adventures','The marina, Cabo Adventures office'],medano:['Playa El Médano, restaurante The Office','Medano Beach, The Office on the Beach'],monalisa:['el restaurante Sunset Monalisa, Carretera Transpeninsular kilómetro 6','Sunset Monalisa, Km 6 on the corridor'],migrino:['Playa Migriño','Migriño Beach'],canyon:['Wild Canyon, Carretera Transpeninsular kilómetro 19.5','Wild Canyon, Km 19.5 on the corridor'],sjd:['el Aeropuerto Internacional de Los Cabos','Los Cabos International Airport'],consul:['la Agencia Consular de Estados Unidos, Tiendas de Palmilla, kilómetro 27.5','U.S. Consular Agency, Tiendas de Palmilla']};
 var lastFocus=null;
 function showDriver(id){var d=DRIVER[id];if(!d)return;var es=d[0];
   if(id==='home')es=(state.home.trim()?state.home.trim()+', Diamante':'Diamante, junto al Hotel Nobu Los Cabos');
@@ -1058,9 +1094,21 @@ function hideDriver(){document.getElementById('driver').hidden=true;if(lastFocus
 var PACK=[['Summit','Real sneakers with grip. The last stretch of Solmar is a hands-on scramble. No sandals.'],['Boat','A light jacket. Mornings sit near 68°F and the wind on the water gusts to 15 mph.'],['Dunes','Sunglasses, a bandana and clothes that can take dust.'],['Dinner','Resort casual for El Farallón and Nobu. A wrap for the cliff after dark.'],['Water','Swimsuit, reef-safe sunscreen, a mask if you have one.'],['Always','Passport, a charged phone, small bills.']];
 function renderPack(){var h='';PACK.forEach(function(x,i){h+='<label for="pack-'+i+'"><input type="checkbox" id="pack-'+i+'" data-pack="'+i+'"'+(state.pack[i]?' checked':'')+'><div><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div></label>'});document.getElementById('packlist').innerHTML=h}
 
-function all(){renderDays();renderStrip();renderBook();renderSummary();renderLive()}
+
+/* ---- ballpark (Sarvesh's phone) ---- */
+var COST={farallon:['El Farallón set menu, before drinks',8260/20.05,8260/20.05],monalisa:['Sunset Monalisa dinner',0,0],'nobu-sat':['Nobu dinner',0,0],
+  solmar:['Mt. Solmar tip box',10,20],slow:null,zodiac:['Zodiac whale watching, dock fees in',160,226],cat:['Whale watching catamaran',202,286],taxi:['Water taxi to Lover\'s Beach',40,50],
+  dunes:['Migriño UTV, one vehicle, park fees in',320,355],sail:['Sunset sail, dock fees in',175,246],canyon:['Wild Canyon, pick two, park fees in',260,282],pool:['Spa hour',0,0]};
+function renderBudget(){var box=document.getElementById('budget');if(!box)return;box.hidden=PRINT||state.who!=='sarvesh';if(box.hidden)return;
+  var rows=[['Airport taxi on arrival',75,100],['Ubers around town, about eight rides',80,160]],lo=0,hi=0,h='';
+  ['dinner','morning','midday','golden'].forEach(function(k){var c=COST[picked(k).id];if(c)rows.push(c)});
+  rows.push(picked('dinner').id==='nobu-sat'?COST.farallon:['Nobu dinner, Sunday',0,0]);rows.push(['Uber to the airport',45,70]);
+  function usd(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  rows.forEach(function(r){lo+=r[1];hi+=r[2];h+='<tr><td>'+esc(r[0])+'</td><td>'+(r[2]?(Math.round(r[1])===Math.round(r[2])?usd(r[1]):usd(r[1])+' to '+usd(r[2])):'menu pricing')+'</td></tr>'});
+  h+='<tr><td>Priced items<small>Nobu, the bar and tips are on top.</small></td><td>'+usd(lo)+' to '+usd(hi)+'</td></tr>';document.getElementById('budget-table').innerHTML=h}
+function all(){renderDays();renderStrip();renderBook();renderSummary();renderLive();renderBudget()}
 renderWish();all();renderLeave();renderPack();
-if(!PRINT){tick();setInterval(function(){tick();renderStrip();renderLive();renderDial()},30000)}
+if(!PRINT){tick();setInterval(function(){tick();renderStrip();renderLive();renderDial();if(curAt()!==lastCur)renderDays()},30000)}
 
 
 /* ---- map ---- */
@@ -1123,7 +1171,7 @@ function clearHash(){try{history.replaceState(null,'',location.pathname+location
 function renderTheirNote(){var el=document.getElementById('theirnote');el.hidden=!state.inNote;el.textContent=state.inNote}
 function applyWho(){var lab={riley:'Riley',sarvesh:'Sarvesh'}[state.who]||'not set';document.getElementById('who-label').textContent=lab;
   document.getElementById('send').textContent=state.who==='sarvesh'?'Send the plan to Riley':'Send my picks to Sarvesh';
-  document.getElementById('whosheet').hidden=PRINT||!!state.who;renderSummary()}
+  document.getElementById('whosheet').hidden=PRINT||!!state.who;renderSummary();renderBudget()}
 
 /* ---- gadgets: GPS ---- */
 function hav(a,b,c,d){var R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),q=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return 2*R*Math.asin(Math.sqrt(q))}
@@ -1134,7 +1182,7 @@ function placeMe(lat,lon){var any=false;[].forEach.call(document.querySelectorAl
   if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','me');g.innerHTML='<circle class="ring" r="30"/><circle class="dot" r="9"/>';svg.appendChild(g)}
   g.setAttribute('transform','translate('+((lon-w)/(e-w)*vb.width).toFixed(1)+' '+((n-lat)/(n-sN)*vb.height).toFixed(1)+')');any=true});return any}
 var gpsWatch=null;
-function gpsFix(pos){var c=pos.coords,lat=c.latitude,lon=c.longitude,on=placeMe(lat,lon),read=document.getElementById('gps-read');
+function gpsFix(pos){lastFix=pos;document.getElementById('gps-send').hidden=false;var c=pos.coords,lat=c.latitude,lon=c.longitude,on=placeMe(lat,lon),read=document.getElementById('gps-read');
   var rows=PINS.map(function(p){return {p:p,km:hav(lat,lon,p.lat,p.lon),b:bearing(lat,lon,p.lat,p.lon)}}).sort(function(a,b){return a.km-b.km});
   var mph=c.speed>0?c.speed*2.23694:0;if(mph>state.top&&mph<200){state.top=Math.round(mph);save()}
   document.getElementById('gps-speed').textContent=Math.round(mph)+' mph';document.getElementById('gps-top').textContent=state.top+' mph';
@@ -1143,9 +1191,14 @@ function gpsFix(pos){var c=pos.coords,lat=c.latitude,lon=c.longitude,on=placeMe(
   if(near.km>150){read.textContent='You are '+Math.round(near.km).toLocaleString('en-US')+' km from Cabo. The dot appears when you land.';list.innerHTML='';return}
   read.textContent=on?'You are on the chart. Nearest: '+near.p.name+'.':'Nearest: '+near.p.name+'.';
   var h='';rows.forEach(function(r){var d=r.km<1?'under 1 km':r.km.toFixed(1)+' km · '+(r.km*.621371).toFixed(1)+' mi';h+='<li><div>'+esc(r.p.name)+'</div><span>'+d+' '+dirWord(r.b)+'</span></li>'});list.innerHTML=h}
+var lastFix=null;
+function sendLoc(){if(!lastFix)return;var c=lastFix.coords,other=state.who==='sarvesh'?'Riley':state.who==='riley'?'Sarvesh':'you',txt='I am here: https://www.google.com/maps?q='+c.latitude.toFixed(5)+','+c.longitude.toFixed(5)+(c.accuracy?' (within '+Math.round(c.accuracy)+' m)':''),read=document.getElementById('gps-read');
+  function copy(){try{navigator.clipboard.writeText(txt).then(function(){read.textContent='Location copied. Paste it into a text to '+other+'.'},function(){read.textContent=txt})}catch(e){read.textContent=txt}}
+  if(navigator.share){try{navigator.share({text:txt}).then(function(){read.textContent='Location sent.'},function(err){if(!err||err.name!=='AbortError')copy()})}catch(e){copy()}}else copy()}
 function gpsErr(err){document.getElementById('gps-read').textContent=err&&err.code===1?'Location is turned off for this page. Allow it in the browser settings, or open the live link.':'No GPS fix yet. Step outside and try again.';gpsStop()}
 function gpsStop(){if(gpsWatch!==null){try{navigator.geolocation.clearWatch(gpsWatch)}catch(e){}gpsWatch=null}document.getElementById('gps-btn').textContent='Find me on the chart'}
 document.getElementById('gps-top').textContent=state.top+' mph';
+document.getElementById('gps-send').addEventListener('click',sendLoc);
 document.getElementById('gps-btn').addEventListener('click',function(){
   if(gpsWatch!==null){gpsStop();document.getElementById('gps-read').textContent='Stopped.';return}
   if(!navigator.geolocation){document.getElementById('gps-read').textContent='This view has no GPS. Open the live link on your phone.';return}
@@ -1234,7 +1287,15 @@ document.getElementById('inbox-apply').addEventListener('click',function(){if(!i
 document.getElementById('inbox-dismiss').addEventListener('click',function(){incoming=null;clearHash();document.getElementById('inbox').hidden=true});
 addEventListener('hashchange',showIncoming);
 applyWho();renderTheirNote();if(!PRINT)showIncoming();
-/*ICS*/(function(){var msg=document.getElementById('install-msg'),btn=document.getElementById('install-btn');if(!msg)return;var deferred=null,standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+/*ICS*/(function(){try{var ac=new AbortController();setTimeout(function(){ac.abort()},6000);
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=22.89&longitude=-109.92&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FMazatlan&forecast_days=7',{signal:ac.signal}).then(function(r){return r.json()}).then(function(j){
+    var d=j&&j.daily,c=j&&j.current;if(!d||!d.time)return;
+    function sky(code,rain){var t=code===0?'Clear':code<=2?'Mostly clear':code===3?'Cloudy':code<50?'Fog':code<70?'Rain':code<90?'Showers':'Storms';return t+(rain>0?', '+rain+(code<50?'% chance of rain':'% chance'):'')+'.'}
+    var hit=0;[].forEach.call(document.querySelectorAll('.wx [data-d]'),function(el){var i=d.time.indexOf(el.getAttribute('data-d'));if(i<0)return;var hi=d.temperature_2m_max[i],lo=d.temperature_2m_min[i];if(!(hi>30&&hi<130&&lo>20&&lo<120))return;
+      el.querySelector('b').innerHTML=Math.round(hi)+'° <small>/ '+Math.round(lo)+'°F</small>';el.querySelector('span:last-child').textContent=sky(d.weather_code[i],Math.round(d.precipitation_probability_max[i]||0));hit++});
+    if(hit)document.getElementById('wx-note').textContent='Live forecast, updated just now. The moon is a thin waning crescent and rises before dawn, so evenings are dark: good for stars from the fire pit.';
+    if(c&&c.temperature_2m>30&&c.temperature_2m<130){var w=document.getElementById('wx-now');w.textContent='Right now in Cabo: '+Math.round(c.temperature_2m)+'°F, wind '+Math.round(c.wind_speed_10m||0)+' mph.';w.hidden=false}}).catch(function(){})}catch(e){}})();
+(function(){var msg=document.getElementById('install-msg'),btn=document.getElementById('install-btn');if(!msg)return;var deferred=null,standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   if(standalone){msg.textContent='Installed on this phone. You are running the app.'}
   addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.hidden=false;msg.textContent='Ready to install on this phone.'});
   btn.addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.hidden=true},function(){})});
