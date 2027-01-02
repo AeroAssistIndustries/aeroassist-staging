@@ -80,17 +80,34 @@ footer{padding:36px var(--pad) 48px;color:var(--dim);font-size:13px;max-width:11
 .ar{position:absolute;top:50%;translate:0 -50%;width:46px;height:64px;border:0;background:rgba(5,9,19,.6);font-size:26px;line-height:1;color:#fff}
 .ar:hover{background:var(--gold);color:#0a0d14}
 #pv{left:0}#nx{right:0}
+.vids{display:flex;flex-wrap:wrap;gap:26px 14px}
+.vid{width:calc(var(--r)*clamp(230px,23vw,420px));min-width:150px;scroll-margin-top:64px}
+.vid.w{width:min(100%,calc(1.7778*clamp(200px,17.5vw,320px)))}
+.vid .ps{position:relative;display:block;width:100%;aspect-ratio:var(--r);padding:0;border:0;background:#0d1422;border-radius:2px;overflow:hidden}
+.ps img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ps:hover img{transform:scale(1.025)}
+.ps::after{content:"";position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(5,9,19,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d9b45f' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/28px no-repeat}
+.ps em{position:absolute;right:10px;bottom:10px;font-style:normal;font-size:13px;padding:2px 7px;background:rgba(5,9,19,.78);color:#fff;border-radius:2px;font-variant-numeric:tabular-nums}
+.vid h3{margin:10px 0 0;font-size:16px;line-height:1.3;font-weight:600}
+.vid p{margin:3px 0 0;font-size:14px;line-height:1.4;color:#b9c2d0}
+.vid small{display:block;margin-top:4px;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.vid .act{margin-top:10px}
+.three .cv{width:132px;height:88px}.three .doc{grid-template-columns:132px minmax(0,1fr)}.three .cv img{object-fit:cover}
+.pl{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+.pl video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.ld{position:relative;z-index:1;width:min(320px,70vw);text-align:center;color:#dfe4ec;text-shadow:0 1px 6px #000}
+.ld i{display:block;height:3px;background:rgba(255,255,255,.22);margin-top:10px}.ld u{display:block;height:100%;width:0;background:var(--gold)}
 @media(max-width:640px){.bar{flex-wrap:wrap}.bar div{flex-basis:100%}.hd .btn{margin-left:0}.st img{max-height:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="gate"><img src="a/logo.svg" alt="AeroAssist Industries"><h1>Private library</h1><p>Enter the password to open the pictures and documents.</p>
+<div id="gate"><img src="a/logo.svg" alt="AeroAssist Industries"><h1>Private library</h1><p>Enter the password to open the documents, videos and pictures.</p>
 <form id="fm"><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Password" aria-label="Password"><button class="btn">Open</button><div id="msg" role="status"></div></form></div>
 <div id="app" hidden>
 <header>
 <div><img src="a/logo.svg" alt="AeroAssist Industries"><h1>AeroAssist library</h1><p id="sum"></p></div>
-<div class="top"><a class="btn" id="jd" href="#">Documents</a><a class="btn" id="jp" href="#">Pictures</a><button class="btn" id="lo" type="button">Lock</button></div>
+<div class="top"><a class="btn" id="jd" href="#">Documents</a><a class="btn" id="jv" href="#">Videos</a><a class="btn" id="jp" href="#">Pictures</a><button class="btn" id="lo" type="button">Lock</button></div>
 </header>
 <nav id="nav" aria-label="Sections"></nav>
 <main id="main"></main>
@@ -101,20 +118,28 @@ footer{padding:36px var(--pad) 48px;color:var(--dim);font-size:13px;max-width:11
 <div class="st" id="st"><img id="im" alt=""></div>
 <button class="ar" id="pv" type="button" aria-label="Previous picture">‹</button><button class="ar" id="nx" type="button" aria-label="Next picture">›</button>
 </div>
+<div class="vw" id="vp" role="dialog" aria-modal="true" aria-label="Video">
+<div class="bar"><div><strong id="vn"></strong><small id="vs"></small></div><button class="btn" id="vd" type="button">Download</button><button class="btn" id="vc" type="button">Close</button></div>
+<div class="pl"><video id="vv" controls playsinline></video><div class="ld" id="ld" role="status"><span id="lt"></span><i><u id="lb"></u></i></div></div>
+</div>
 <script>
-const K={"i": 600000, "w": [{"s": "uddm3M1wJXe0rGsFsNvnsQ==", "b": "6LNh5K/len/wN+w2W01aWLMPZkWBwtGHYYm8AL8yBUywfxrN195cO7OfGSijTy6QQKyxN9XtQ3I4vn1FElfqotQbeN4Ep+oVgZuKwPRCUONztveVw0+lzf+FoIu68S5AhFZapA2nrgjTHdaW1BtNH5IKQLxUtSa1Sgtsu0lAYhB/+DMyHSs="}, {"s": "yz2lGSu+JwXFd6BoqeG2Dw==", "b": "l46J4ykUoYI2zT8ARCvvzhUB1LyvWjkyIPVKZKwV15GZQg14GnyslOt6r14LQp0+PwDuv7VLlaDGcpoR2xzHozz9avqFJ6jVZNZhtd7f/HB4"}]};
+const K={"i": 600000, "w": [{"s": "NT9XPke3NelLJjkVgjQD6w==", "b": "JtEtJt4QP8RpvQi0+VQ2APogUUNqe9ET3+7pwFHA8AkLwO740YYQuRyspS8lc7NjSjDWb4JAKHQbHpBUEbIbjNOuiwjuiJLEZm2vipuUMLSlUbg13s5s8zIDc+jvtaftZll2oFdFTxCyyLr+ywrpFnzJ4V0kxZMOCnsABg+JUsrIoztJETU="}, {"s": "xNtRqzPY0SxuCJM0t8Xnig==", "b": "wYL3nEMzdWlY12PR07748nEtH7m47MYP6dDW8kugPsOfkthAuSf5nGS6/4HZViKe9yKkD9rU3Dxe3zn82TcErrRr5lh+XDcYQFjwAtP8zmFm"}]};
 const $=i=>document.getElementById(i),all=[],keys={};let at=-1;
 const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const lazy=new WeakMap,io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);url(lazy.get(e.target),1).then(u=>e.target.src=u)}}),{rootMargin:'900px'});
 const see=(g,p)=>{lazy.set(g,p);io.observe(g)};
 const nav=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('nav a').forEach(a=>{const o=a.hash=='#'+e.target.id;a.classList.toggle('on',o);if(o)$('nav').scrollTo({left:a.offsetLeft-innerWidth/3})})}}),{rootMargin:'-15% 0px -75%'});
-async function bytes(p,th){const r=await fetch(th?p.t:p.f);if(!r.ok)throw Error('Could not load '+p.n);return dec(keys[p.y],await r.arrayBuffer())}
-async function url(p,th){const c=th?'_t':'_f';return p[c]||(p[c]=URL.createObjectURL(new Blob([await bytes(p,th)],{type:th?'image/webp':p.e})))}
+/* large files sit in encrypted pieces on the repository's media branch */
+const MEDIA='https://raw.githubusercontent.com/AeroAssistIndustries/aeroassist-staging/media/m/';
+async function join(ids,y,z,on,stop){const o=[];let n=0;for(const id of ids){const r=await fetch(MEDIA+id,{signal:stop});if(!r.ok)throw Error('load');const rd=r.body.getReader(),q=[];for(;;){const{done,value}=await rd.read();if(done)break;q.push(value);n+=value.length;if(on)on(Math.min(1,n/z))}
+ o.push(await dec(keys[y],await new Blob(q).arrayBuffer()))}return new Blob(o)}
+async function bytes(p,th,on){if(!th&&p.c)return(await join(p.c,p.y,p.z,on)).arrayBuffer();const r=await fetch(th?p.t:p.f);if(!r.ok)throw Error('Could not load '+p.n);return dec(keys[p.y],await r.arrayBuffer())}
+async function url(p,th,on){const c=th?'_t':'_f';return p[c]||(p[c]=URL.createObjectURL(new Blob([await bytes(p,th,on)],{type:th?'image/webp':p.e})))}
 function head(s,n,w){const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;$('nav').append(a);
  const el=document.createElement('section');el.id=s.id;const hd=document.createElement('div');hd.className='hd';const h=document.createElement('h2');h.textContent=s.t;const c=document.createElement('span');c.textContent=n+' '+w+(n==1?'':'s');
- const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Download all '+n;b.onclick=()=>zip(s,b);hd.append(h,c,b);el.append(hd);return el}
+ const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Download all '+n+(s.v?', '+mb(s.v.reduce((t,v)=>t+v.z,0)):'');b.onclick=()=>zip(s,b);hd.append(h,c,b);el.append(hd);return el}
 const mb=z=>z<1e6?Math.max(1,Math.round(z/1e3))+' KB':(z/1e6).toFixed(z<1e7?1:0)+' MB';
-function papers(gs,into){for(const g of gs){const el=head(g,g.d.length,'document'),r=document.createElement('div');r.className='docs';
+function papers(gs,into,w3){for(const g of gs){const el=head(g,g.d.length,w3?'model':'document');if(w3)el.className='three';const r=document.createElement('div');r.className='docs';
  for(const d of g.d){const c=document.createElement('article');c.className='doc';c.id=d.s;const v=document.createElement('button');v.type='button';v.className='cv';v.tabIndex=-1;v.setAttribute('aria-hidden','true');
   if(d.t){const m=document.createElement('img');m.alt='';v.append(m);see(m,d)}else v.textContent=d.x;
   const x=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),s=document.createElement('small');h.textContent=d.n;p.textContent=d.q;s.textContent=[d.x,d.g?d.g+(d.g==1?' page':' pages'):'',mb(d.z),d.m].filter(Boolean).join(' · ');x.append(h,p,s);
@@ -124,14 +149,37 @@ function papers(gs,into){for(const g of gs){const el=head(g,g.d.length,'document
   c.append(v,x,a);r.append(c)}
  el.append(r);into.append(el);nav.observe(el)}}
 async function busy(b,l,f){const t=b.textContent;b.disabled=true;b.textContent=l;try{await f();b.textContent=t}catch(e){b.textContent='Try again';setTimeout(()=>b.textContent=t,3000)}finally{b.disabled=false}}
+const pct=b=>x=>b.textContent=(x>.995?'Opening…':'Loading '+Math.round(x*100)+'%');
 const show=(d,b)=>{const w=window.open('','_blank');if(w)try{w.document.write('<title>'+d.n+'</title><body style="margin:0;background:#050913;color:#9aa5b6;font:16px system-ui;padding:28px">Opening '+d.n+'…')}catch(e){}
- return busy(b,'Opening…',async()=>{try{const u=await url(d);if(w)w.location.replace(u);else location.href=u}catch(e){if(w)w.close();throw e}})};
-const save=(d,b)=>busy(b,'Saving…',async()=>give(new Blob([await bytes(d)],{type:d.e}),d.fn));
+ return busy(b,'Opening…',async()=>{try{const u=await url(d,0,d.c?pct(b):0);if(w)w.location.replace(u);else location.href=u}catch(e){if(w)w.close();throw e}})};
+const save=(d,b)=>busy(b,'Saving…',async()=>give(new Blob([await bytes(d,0,d.c?x=>b.textContent='Saving '+Math.round(x*100)+'%':0)],{type:d.e}),d.fn));
 function draw(secs,into){for(const s of secs){const el=head(s,s.p.length,'picture');if(s.cut)el.className='cut';
  const r=document.createElement('div');r.className='row';
  for(const p of s.p){const i=all.push(p)-1,c=document.createElement('button');c.className='pic';c.type='button';c.style.setProperty('--r',(p.w/p.h).toFixed(4));c.setAttribute('aria-label','Open '+p.n);
   const g=document.createElement('img');g.alt='';const t=document.createElement('b');t.textContent=p.n;c.append(document.createElement('i'),g,t);c.onclick=()=>view(i);r.append(c);see(g,p)}
  el.append(r);into.append(el);nav.observe(el)}}
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function films(gs,into){for(const g of gs){const el=head(g,g.v.length,'video'),r=document.createElement('div');r.className='vids';
+ for(const v of g.v){const c=document.createElement('article');c.className='vid'+(v.w>v.h?' w':'');c.id=v.s;c.style.setProperty('--r',(v.w/v.h).toFixed(4));
+  const b=document.createElement('button');b.className='ps';b.type='button';b.setAttribute('aria-label','Play '+v.n);const m=document.createElement('img');m.alt='';const t=document.createElement('em');t.textContent=clock(v.d);b.append(m,t);b.onclick=()=>watch(v);see(m,v);
+  const h=document.createElement('h3'),p=document.createElement('p'),s=document.createElement('small');h.textContent=v.n;p.textContent=v.q;s.textContent=[v.w+' × '+v.h,mb(v.z),v.m].join(' · ');
+  const a=document.createElement('div');a.className='act';const w=document.createElement('button');w.className='btn';w.type='button';w.textContent='Download';w.setAttribute('aria-label','Download '+v.n);w.onclick=()=>save(v,w);a.append(w);
+  c.append(b,h,p,s);if(v.mu){const u=document.createElement('small');u.textContent='Music: '+v.mu;c.append(u)}c.append(a);r.append(c)}
+ el.append(r);into.append(el);nav.observe(el)}}
+/* video player: the file is opened in the page, then plays */
+let now=null,cut=null,back=null;
+async function watch(v){now=v;back=document.activeElement;cut&&cut.abort();cut=new AbortController;const sg=cut.signal,el=$('vv');el.removeAttribute('src');el.load();el.poster='';
+ $('vn').textContent=v.n;$('vs').textContent=[clock(v.d),v.mu&&'Music: '+v.mu].filter(Boolean).join(' · ');$('lt').textContent='Loading…';$('lb').style.width=0;$('ld').hidden=false;
+ if(!$('vp').classList.contains('open')){$('vp').classList.add('open');document.body.style.overflow='hidden';history.pushState({p:1},'','#'+v.s);$('vc').focus()}
+ url(v,1).then(u=>{if(now===v)el.poster=u});
+ try{if(!v._v)v._v=URL.createObjectURL(new Blob([await join(v.pc||v.c,v.y,v.pc?v.pz:v.z,x=>{if(now===v&&!sg.aborted){$('lb').style.width=x*100+'%';$('lt').textContent='Loading '+Math.round(x*100)+'%'}},sg)],{type:v.e}));
+  if(now!==v||sg.aborted)return;$('ld').hidden=true;el.src=v._v;el.play().catch(()=>{})}
+ catch(e){if(now===v&&!sg.aborted)$('lt').textContent='The video did not load. Close it and try again.'}}
+function stopped(){now=null;cut&&cut.abort();$('vv').pause();$('vp').classList.remove('open');document.body.style.overflow='';if(back&&back.focus)back.focus({preventScroll:true})}
+$('vc').onclick=()=>{if(history.state&&history.state.p)history.back();else{stopped();history.replaceState(null,'',location.pathname)}};
+$('vd').onclick=()=>now&&save(now,$('vd'));
+addEventListener('popstate',()=>{if(now&&!(history.state&&history.state.p))stopped()});
+addEventListener('keydown',e=>{if(now&&e.key=='Escape'&&!document.fullscreenElement)$('vc').click()});
 /* full-screen view */
 async function view(i){at=(i+all.length)%all.length;const p=all[at],m=$('im');$('cp').textContent=p.n;$('sz').textContent=p.w+' × '+p.h+' px';$('st').classList.remove('z');$('zm').textContent='Actual size';$('vw').classList.toggle('cut',!!p.k);
  if(!$('vw').classList.contains('open')){$('vw').classList.add('open');document.body.style.overflow='hidden';history.pushState({v:1},'','#'+p.s);$('cl').focus()}else history.replaceState({v:1},'','#'+p.s);
@@ -155,7 +203,7 @@ $('sv').onclick=async()=>{const b=$('sv');b.disabled=true;b.textContent='Saving�
 const T=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n});
 const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^c>>>8;return~c>>>0};
 async function zip(s,b){const lab=b.textContent;b.disabled=true;const parts=[],dir=[];let off=0,k=0;
- try{const L=s.p||s.d;for(const p of L){b.textContent='Packing '+(++k)+' of '+L.length+'…';const f=await file(p),u=new Uint8Array(await f.b.arrayBuffer()),nm=new TextEncoder().encode(String(k).padStart(2,'0')+' '+f.n),c=crc(u);
+ try{const L=s.p||s.d||s.v;for(const p of L){b.textContent='Packing '+(++k)+' of '+L.length+'…';const f=await file(p),u=new Uint8Array(await f.b.arrayBuffer()),nm=new TextEncoder().encode(String(k).padStart(2,'0')+' '+f.n),c=crc(u);
   const h=new DataView(new ArrayBuffer(30));[[0,0x04034b50,4],[4,20,2],[6,2048,2],[12,0x5D9F,2],[14,c,4],[18,u.length,4],[22,u.length,4],[26,nm.length,2]].forEach(([o,v,n])=>n==4?h.setUint32(o,v,1):h.setUint16(o,v,1));
   const d=new DataView(new ArrayBuffer(46));[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,2048,2],[14,0x5D9F,2],[16,c,4],[20,u.length,4],[24,u.length,4],[28,nm.length,2],[42,off,4]].forEach(([o,v,n])=>n==4?d.setUint32(o,v,1):d.setUint16(o,v,1));
   parts.push(h.buffer,nm,f.b);dir.push(d.buffer,nm);off+=30+nm.length+u.length}
@@ -170,9 +218,9 @@ async function unlock(code){const raw=await crypto.subtle.importKey('raw',new Te
  throw Error('no')}
 async function go(code,quiet){$('msg').textContent='Opening…';let m;try{m=await unlock(code)}catch(e){$('msg').textContent=quiet?'':e.message=='no'?'That password did not work. Check it and try again.':'Could not load the library. Check your connection and try again.';return}
  try{sessionStorage.setItem('aa-all',code)}catch(e){}
- $('gate').hidden=true;$('app').hidden=false;papers(m.docs,$('main'));draw(m.pics,$('main'));
- $('sum').textContent=m.docs.reduce((a,g)=>a+g.d.length,0)+' documents and '+all.length+' pictures at full size.';$('jd').href='#'+m.docs[0].id;$('jp').href='#'+m.pics[0].id;
- const h=location.hash.slice(1),i=all.findIndex(p=>p.s==h);if(i>=0){history.replaceState(null,'',location.pathname);view(i)}else if(h&&$(h))$(h).scrollIntoView();else scrollTo(0,0)}
+ $('gate').hidden=true;$('app').hidden=false;papers(m.docs,$('main'));films(m.vids,$('main'));papers([m.td],$('main'),1);draw(m.pics,$('main'));const vs=m.vids.flatMap(g=>g.v);
+ $('sum').textContent=m.docs.reduce((a,g)=>a+g.d.length,0)+' documents, '+vs.length+' videos, '+m.td.d.length+' 3D models and '+all.length+' pictures, all at full size.';$('jd').href='#'+m.docs[0].id;$('jv').href='#'+m.vids[0].id;$('jp').href='#'+m.pics[0].id;
+ const h=location.hash.slice(1),i=all.findIndex(p=>p.s==h);if(i>=0){history.replaceState(null,'',location.pathname);view(i)}else if(vs.find(v=>v.s==h)){history.replaceState(null,'',location.pathname);watch(vs.find(v=>v.s==h))}else if(h&&$(h))$(h).scrollIntoView();else scrollTo(0,0)}
 $('fm').onsubmit=e=>{e.preventDefault();go($('code').value)};
 $('lo').onclick=()=>{try{sessionStorage.removeItem('aa-all')}catch(e){}location.replace(location.pathname)};
 let c0=null;try{c0=sessionStorage.getItem('aa-all')}catch(e){}if(c0)go(c0,true);else $('code').focus({preventScroll:true});
