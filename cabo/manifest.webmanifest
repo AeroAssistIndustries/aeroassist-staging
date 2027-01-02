@@ -53,9 +53,9 @@
    ]
   },
   {
-   "name": "Peso converter",
-   "short_name": "Pesos",
-   "url": "./#tools",
+   "name": "Flight deck",
+   "short_name": "Fly",
+   "url": "./#fly",
    "icons": [
     {
      "src": "icon-192.png",
