@@ -275,6 +275,55 @@ footer svg{height:20px;width:auto}
 .inbox{grid-column:1/-1;border:1px solid var(--signal);background:rgba(91,237,226,.07);padding:14px 18px;display:grid;gap:6px}
 .inbox strong{font-family:var(--f-display);font-size:16px;color:var(--white);font-weight:600}
 .inbox pre{margin:0;white-space:pre-wrap;font-family:var(--f-mono);font-size:12px;line-height:1.7;color:var(--mist)}
+/* live link */
+.lk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;margin-bottom:18px}
+.lk-status{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:18px;font-weight:600;color:var(--white);margin-top:2px}
+.lk-dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none;display:inline-block}
+.lk-dot.wait{background:var(--gold)}
+.lk-dot.on{background:var(--signal);animation:lkp 2s ease-out infinite}
+@keyframes lkp{0%{box-shadow:0 0 0 0 rgba(91,237,226,.55)}100%{box-shadow:0 0 0 9px rgba(91,237,226,0)}}
+.lk-sub{font-size:13.5px;margin-top:8px;max-width:58ch}
+.lk-join{margin-top:16px;display:grid;gap:7px}
+.lk-joinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.lk input[type=text]{font:inherit;font-size:16px;color:var(--white);background:var(--deep);border:1px solid var(--edge-2);padding:10px 12px;width:100%;min-width:0;border-radius:0}
+.lk input[type=text]:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#lk-in{font-family:var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.lk-codebox{margin-top:14px;border:1px solid var(--edge-gold);background:var(--deep);padding:14px 16px;display:grid;gap:4px}
+.lk-code{font-family:var(--f-mono);font-weight:500;font-size:clamp(23px,3.2vw,31px);letter-spacing:.14em;color:var(--gold-hi);user-select:all}
+.lk-codehint{font-size:12.5px;color:var(--dim)}
+.lk-pings{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.lk-pings button,.lk-mini-b button{font-family:var(--f-body);font-size:13px;color:var(--mist);background:var(--deep);border:1px solid var(--edge-2);padding:8px 11px;cursor:pointer}
+.lk-pings button:hover,.lk-mini-b button:hover{border-color:var(--gold);color:var(--gold-hi)}
+.panel .lk-hist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:1px;background:var(--edge);border:1px solid var(--edge)}
+.lk-hist:empty{display:none}
+.panel .lk-hist li::before{display:none}
+.panel .lk-hist li{position:static;margin:0;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:baseline;background:var(--deep);padding:8px 12px;font-size:13.5px}
+.lk-hist b{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.lk-hist li.in b{color:var(--signal)}
+.lk-hist span{color:var(--white);overflow-wrap:anywhere}
+.lk-hist i{font-style:normal;font-family:var(--f-mono);font-size:10.5px;color:var(--dim);white-space:nowrap}
+.lk-toggle{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:13.5px;cursor:pointer}
+.lk-toggle input{width:18px;height:18px;accent-color:var(--gold);margin-top:1px;flex:none}
+.lk-toggle b{color:var(--white);font-weight:600}
+.lk-where{font-size:13.5px;color:var(--mist);margin-top:8px;min-height:1.3em}
+.lk-chip{display:flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);border:1px solid var(--edge-2);padding:5px 9px;white-space:nowrap;flex:none}
+.lk-mini{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--edge);background:var(--hull);padding:10px 16px;font-size:13.5px;min-width:0}
+.lk-mini > span:first-of-type{color:var(--white);font-weight:500}
+.lk-mini-b{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.lk-mini-b button{padding:6px 10px;font-size:12.5px}
+.lk-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:60;width:min(560px,calc(100vw - 24px));transform:translate(-50%,-220%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;background:#0B1018;border:1px solid var(--signal);box-shadow:0 14px 44px rgba(0,0,0,.55);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.lk-banner.show{transform:translate(-50%,0);opacity:1}
+.lk-banner b{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);font-weight:500;grid-column:1}
+.lk-banner p{margin:0;font-family:var(--f-display);font-size:16.5px;font-weight:600;color:var(--white);grid-column:1;overflow-wrap:anywhere}
+.lk-banner .lk-b-btns{grid-column:2;grid-row:1/3;display:flex;gap:8px;align-items:center}
+.lk-banner .x{font:inherit;font-size:20px;line-height:1;color:var(--dim);background:none;border:0;cursor:pointer;padding:6px 8px}
+@media (prefers-reduced-motion:reduce){.lk-banner{transition:none}.lk-dot.on{animation:none}}
+.chart .peer .ring{fill:#F4E2B0;opacity:.3;animation:ping 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.chart .peer .dot{fill:#FFFFFF;stroke:#B8912F;stroke-width:4}
+.chart .peer text{font:700 15px Oxanium,system-ui,sans-serif;fill:#1A1405;text-anchor:middle;dominant-baseline:central}
+@media (max-width:430px){.bar .wrap{gap:10px}.lk-chip{padding:5px 7px;letter-spacing:.08em;gap:6px}}
+@media (max-width:384px){.lk-chip span{display:none}.lk-chip{padding:7px}}
+@media (max-width:860px){.lk{grid-template-columns:minmax(0,1fr);gap:20px}.lk-mini-b{margin-left:0}.panel .lk-hist li{grid-template-columns:56px minmax(0,1fr) auto}}
 .theirnote{margin-top:10px;font-size:13px;color:var(--mist);border-left:2px solid var(--signal);padding-left:10px}
 .sharegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .steps{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13.5px}
@@ -596,6 +645,7 @@ html.print #local{break-inside:avoid}
     <a href="#plan">Plan</a><a href="#picks">Picks</a><a href="#map">Map</a><a href="#tools">Tools</a><a href="#local">Local</a><a href="#log">Mission log</a><a href="#book">Reservations</a><a href="#essentials">Essentials</a><a href="#sos">Emergency</a>
   </nav>
   <span class="mono clock" id="barclock"></span>
+  <a class="lk-chip" id="lk-chip" href="#share" hidden><i class="lk-dot" id="lk-chip-dot"></i><span id="lk-chip-t">Link</span></a>
   <i class="progress" id="progress"></i>
 </div></header>
 
@@ -631,6 +681,7 @@ html.print #local{break-inside:avoid}
 </div></div>
 
 <section id="now" class="nowband"><div class="wrap nowgrid">
+  <div class="lk-mini" id="lk-mini"><i class="lk-dot" id="lk-mini-dot"></i><span id="lk-mini-t">Two phones, one plan.</span><a class="linkbtn" href="#share" id="lk-mini-a">Link the phones</a><span class="lk-mini-b" id="lk-mini-b" hidden></span></div>
   <div class="inbox" id="inbox" hidden><span class="mono" style="color:var(--signal)">Incoming</span><strong id="inbox-title"></strong><pre id="inbox-body"></pre><div class="row" style="margin-top:4px"><button class="btn sm" id="inbox-apply" type="button">Use these</button><button class="btn line sm" id="inbox-dismiss" type="button">Ignore</button></div></div>
   <div class="pass" aria-label="Boarding pass">
     <div class="pass-main">
@@ -868,6 +919,7 @@ html.print #local{break-inside:avoid}
       <span class="mono">Whales spotted</span>
       <span class="count metal" id="whales">0</span>
       <div class="row"><button class="btn" id="whale-add" type="button">Thar she blows</button><button class="btn line" id="whale-undo" type="button">Undo</button></div>
+      <p class="rate" id="whales-peer" style="justify-content:center;margin-top:0;color:var(--mist)" hidden></p>
       <p class="rate" style="justify-content:center;margin-top:0">A spout counts. A breach counts double in spirit.</p>
     </div>
   </div>
@@ -937,7 +989,33 @@ html.print #local{break-inside:avoid}
 </div></section>
 
 <section id="share" style="padding-block:34px"><div class="wrap">
-  <div class="sec-head"><div><div class="rule"></div><h2>On both phones</h2></div><p>One app on each phone. Picks travel between them in a text.</p></div>
+  <div class="sec-head"><div><div class="rule"></div><h2>On both phones</h2></div><p>One app on each phone. Link them and the plan stays in step on both. Picks can also travel in a text.</p></div>
+  <div class="panel lk" id="lk">
+    <div>
+      <h3>Live link</h3>
+      <div class="lk-status"><i class="lk-dot" id="lk-dot"></i><span id="lk-state">Not linked</span></div>
+      <p class="lk-sub" id="lk-sub">Link the two phones and every pick, wish, booking and check-off lands on the other one as it happens. You can see each other on the chart and send a one-tap ping.</p>
+      <div id="lk-off">
+        <div class="row"><button class="btn" id="lk-new" type="button">Start a link on this phone</button></div>
+        <div class="lk-join"><label class="mono" for="lk-in">Or enter the code from the other phone</label>
+          <div class="lk-joinrow"><input id="lk-in" type="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="14" placeholder="ABCDE-FGHJK"><button class="btn line" id="lk-join" type="button">Link</button></div></div>
+      </div>
+      <div id="lk-on" hidden>
+        <div class="lk-codebox" id="lk-codebox"><span class="mono">Pair code</span><b class="lk-code" id="lk-code"></b><span class="lk-codehint">On the other phone: open the app, scroll to Live link, enter this code.</span></div>
+        <div class="row"><button class="btn sm" id="lk-send" type="button">Text the code</button><button class="btn line sm" id="lk-showcode" type="button" hidden>Show the code</button><button class="btn line sm" id="lk-unlink" type="button">Unlink</button></div>
+      </div>
+      <p class="toast" id="lk-toast" role="status" style="margin-top:10px"></p>
+    </div>
+    <div id="lk-live" hidden>
+      <span class="mono">Ping</span>
+      <div class="lk-pings" id="lk-pings"></div>
+      <div class="lk-joinrow" style="margin-top:10px"><input id="lk-msg" type="text" maxlength="80" placeholder="Or type a short one" aria-label="Short message" autocomplete="off"><button class="btn line" id="lk-msg-send" type="button">Send</button></div>
+      <ul class="lk-hist" id="lk-hist" aria-label="Recent pings"></ul>
+      <span class="mono" style="margin-top:18px;display:block">Where we are</span>
+      <label class="lk-toggle" for="lk-loc"><input type="checkbox" id="lk-loc"><span>Share my location with <b id="lk-peer-n">the other phone</b> while this app is open</span></label>
+      <p class="lk-where" id="lk-where" role="status"></p>
+    </div>
+  </div>
   <div class="sharegrid">
     <div class="panel share">
       <svg role="img" aria-label="QR code for the Cabo 48 page" viewBox="0 0 41 41" class="segno"><path fill="#f7e9bb" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#080b11" d="M2 2.5h7m1 0h4m1 0h1m1 0h1m1 0h1m1 0h5m2 0h1m3 0h7m-37 1h1m5 0h1m1 0h1m2 0h2m1 0h2m3 0h1m1 0h1m1 0h4m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m6 0h1m1 0h3m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m6 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h3m1 0h2m6 0h4m4 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m1 0h1m2 0h7m1 0h1m2 0h1m1 0h1m-28 1h1m2 0h10m1 0h2m5 0h2m3 0h4m2 0h1m1 0h3m-36 1h1m3 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m1 0h4m1 0h2m1 0h2m-34 1h2m2 0h5m1 0h1m1 0h3m1 0h4m1 0h1m1 0h7m2 0h1m1 0h1m-37 1h3m2 0h1m5 0h1m1 0h2m1 0h5m2 0h2m1 0h2m2 0h1m2 0h4m-37 1h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m3 0h1m2 0h2m4 0h1m-37 1h5m2 0h2m1 0h3m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-36 1h1m3 0h3m1 0h1m2 0h3m1 0h1m2 0h2m5 0h1m1 0h1m1 0h2m1 0h5m-37 1h5m2 0h2m2 0h3m7 0h4m2 0h2m1 0h2m1 0h4m-35 1h1m3 0h1m2 0h1m2 0h2m1 0h1m1 0h2m2 0h5m1 0h1m2 0h2m2 0h3m-37 1h1m3 0h2m4 0h1m1 0h3m7 0h2m3 0h1m1 0h1m1 0h1m2 0h1m-35 1h3m3 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m3 0h1m-33 1h2m3 0h2m1 0h1m1 0h3m1 0h3m1 0h2m1 0h6m2 0h1m2 0h1m-37 1h1m4 0h3m1 0h1m2 0h2m2 0h2m1 0h2m2 0h1m2 0h1m2 0h5m-34 1h6m2 0h1m1 0h2m1 0h3m1 0h3m3 0h1m2 0h2m1 0h1m2 0h1m1 0h1m-32 1h1m2 0h1m5 0h1m1 0h3m4 0h1m1 0h1m1 0h7m1 0h1m2 0h1m-37 1h2m2 0h1m5 0h1m2 0h2m1 0h1m1 0h1m4 0h1m4 0h1m1 0h5m-34 1h1m1 0h1m2 0h3m1 0h6m1 0h1m2 0h5m2 0h2m1 0h2m-32 1h3m2 0h1m2 0h5m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m2 0h2m1 0h1m-35 1h4m2 0h2m3 0h1m3 0h1m2 0h1m3 0h1m1 0h2m1 0h1m2 0h2m2 0h3m-37 1h1m1 0h1m5 0h2m1 0h2m3 0h1m2 0h1m4 0h1m3 0h1m2 0h5m-36 1h1m1 0h1m1 0h1m1 0h6m1 0h1m1 0h1m3 0h2m2 0h1m1 0h1m2 0h5m1 0h1m-27 1h1m1 0h2m1 0h3m1 0h6m2 0h1m2 0h1m3 0h1m1 0h2m-36 1h7m1 0h3m1 0h4m1 0h3m3 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h2m2 0h1m2 0h2m4 0h1m3 0h1m1 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m5 0h1m1 0h4m2 0h1m2 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h1m2 0h3m1 0h4m1 0h2m3 0h2m-36 1h1m1 0h3m1 0h1m2 0h3m2 0h1m7 0h2m1 0h1m2 0h2m2 0h1m1 0h3m-37 1h1m5 0h1m5 0h4m1 0h1m4 0h1m7 0h1m1 0h5m-37 1h7m1 0h5m3 0h1m1 0h3m3 0h1m3 0h1m2 0h1m4 0h1"/></svg>
@@ -968,6 +1046,7 @@ html.print #local{break-inside:avoid}
   <a href="#tools" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Tools</span></a>
   <a href="#sos" data-tab="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span>SOS</span></a>
 </nav>
+<div class="lk-banner" id="lk-banner" role="status" aria-live="polite"><b id="lk-b-who"></b><p id="lk-b-txt"></p><div class="lk-b-btns"><button class="btn sm" id="lk-b-act" type="button" hidden></button><button class="x" id="lk-b-x" type="button" aria-label="Dismiss">&times;</button></div></div>
 <div class="whosheet" id="whosheet" role="dialog" aria-label="Whose phone is this" hidden>
   <strong>Whose phone is this?</strong>
   <p>It sets who your picks are sent to. You can change it later.</p>
@@ -1078,9 +1157,11 @@ var PLAN=[
 var WISHES=['Spa hour','Street tacos run','Tequila tasting','Snorkeling','Marina shopping','More pool time','Dancing downtown','Sunrise photos'];
 
 /* ---- state ---- */
-var KEY='cabo48.v1',state={pick:{},wish:[],note:'',booked:{},flight:'',log:{},whales:0,rate:0,pack:{},home:'',who:'',top:0,inNote:'',best:0,rival:null};
+var KEY='cabo48.v1'+((/[?&]p=([a-z0-9]{1,8})(&|$)/.exec(location.search)||[])[1]?'.'+/[?&]p=([a-z0-9]{1,8})(&|$)/.exec(location.search)[1]:''),state={pick:{},wish:[],note:'',booked:{},flight:'',log:{},whales:0,rate:0,pack:{},home:'',who:'',top:0,inNote:'',best:0,rival:null,dev:'',lk:'',lkInit:0,lts:{p:{},w:{},b:{},l:{}},lsh:{p:{},w:{},b:{},l:{}},peer:null,peerSeen:0,shareLoc:false,pings:[]};
 try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){for(var k in state)if(s[k]!=null)state[k]=s[k]}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+var saveHook=null,lkFix=null,lkPeerShow=null;
+function saveRaw(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function save(){if(saveHook){try{saveHook()}catch(e){}}saveRaw()}
 function picked(key){var c=CHOICES[key],id=state.pick[key]||c.def;for(var i=0;i<c.options.length;i++)if(c.options[i].id===id)return c.options[i];return c.options[0]}
 function isPicked(key){return !!state.pick[key]}
 
@@ -1300,7 +1381,7 @@ function placeMe(lat,lon){var any=false;[].forEach.call(document.querySelectorAl
   if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','me');g.innerHTML='<circle class="ring" r="30"/><circle class="dot" r="9"/>';svg.appendChild(g)}
   g.setAttribute('transform','translate('+((lon-w)/(e-w)*vb.width).toFixed(1)+' '+((n-lat)/(n-sN)*vb.height).toFixed(1)+')');any=true});return any}
 var gpsWatch=null;
-function gpsFix(pos){lastFix=pos;if(window.CaboFlight&&CaboFlight.ready)CaboFlight.me(pos.coords.latitude,pos.coords.longitude);document.getElementById('gps-send').hidden=false;var c=pos.coords,lat=c.latitude,lon=c.longitude,on=placeMe(lat,lon),read=document.getElementById('gps-read');
+function gpsFix(pos){lastFix=pos;if(lkFix)lkFix();if(window.CaboFlight&&CaboFlight.ready)CaboFlight.me(pos.coords.latitude,pos.coords.longitude);document.getElementById('gps-send').hidden=false;var c=pos.coords,lat=c.latitude,lon=c.longitude,on=placeMe(lat,lon),read=document.getElementById('gps-read');
   var rows=PINS.map(function(p){return {p:p,km:hav(lat,lon,p.lat,p.lon),b:bearing(lat,lon,p.lat,p.lon)}}).sort(function(a,b){return a.km-b.km});
   var mph=c.speed>0?c.speed*2.23694:0;if(mph>state.top&&mph<200){state.top=Math.round(mph);save()}
   document.getElementById('gps-speed').textContent=Math.round(mph)+' mph';document.getElementById('gps-top').textContent=state.top+' mph';
@@ -1390,7 +1471,7 @@ window.__caboFlight={pins:function(){return PINS.map(function(p){return {id:p.id
       var pn=pinById(w.pin);if(pn)fdId('fd-maps').href=m(pn.q)}}};
 fdId('fd-launch').addEventListener('click',function(){var b=this,stt=fdId('fd-status');if(!window.CaboFlight){stt.textContent='The 3D engine did not load.';return}b.disabled=true;stt.textContent='Building the terrain…';
   setTimeout(function(){CaboFlight.launch(fdEl,function(ok){if(!ok){b.disabled=false;stt.textContent='3D is not available in this view. Try the live link in Safari or Chrome.';return}
-    fdId('fd-poster').hidden=true;fdId('fd-hud').hidden=false;var n=Date.now();if(n>=utc(0,'12:00')&&n<utc(2,'11:00'))fdId('fd-now').hidden=false;if(lastFix)CaboFlight.me(lastFix.coords.latitude,lastFix.coords.longitude)})},60)});
+    fdId('fd-poster').hidden=true;fdId('fd-hud').hidden=false;var n=Date.now();if(n>=utc(0,'12:00')&&n<utc(2,'11:00'))fdId('fd-now').hidden=false;if(lastFix)CaboFlight.me(lastFix.coords.latitude,lastFix.coords.longitude);if(lkPeerShow)lkPeerShow()})},60)});
 fdId('fd-play').addEventListener('click',function(){CaboFlight.ready&&CaboFlight.toggle()});
 fdId('fd-prev').addEventListener('click',function(){CaboFlight.ready&&CaboFlight.hop(-1)});fdId('fd-next').addEventListener('click',function(){CaboFlight.ready&&CaboFlight.hop(1)});
 var fdSpeeds=[1,2,4],fdSp=0;fdId('fd-speed').addEventListener('click',function(){fdSp=(fdSp+1)%3;this.textContent=fdSpeeds[fdSp]+'×';CaboFlight.ready&&CaboFlight.speed(fdSpeeds[fdSp])});
@@ -1494,6 +1575,178 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.g
 /*ICS*/var icsBtn=document.getElementById('ics');
 if(icsBtn)icsBtn.addEventListener('click',function(){try{var url=URL.createObjectURL(new Blob([icsText()],{type:'text/calendar'})),a=document.createElement('a');a.href=url;a.download='Cabo-48.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000)}catch(err){}});
 /*ENDICS*/
+/*LK*/
+/* Cabo 48 live link: an encrypted channel between the two phones. Messages are sealed on the phone with a key made from the pair code, then carried by public message relays that only ever see ciphertext. Every relay is used at once, so one being down does not matter. */
+(function(){
+"use strict";
+var BROKERS=window.__caboBrokers||['wss://mqtt.eclipseprojects.io/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+var LIB='mqtt.min.js',conns=[],key=null,base='',dev='',H=null,want=false,lastPeer=0,hbT=null,seen=[],gen=0,err=false;
+function b64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function unb64(str){var b=atob(str),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function derive(code){var enc=new TextEncoder(),raw=enc.encode('cabo48|'+String(code).replace(/[^A-Z0-9]/gi,'').toUpperCase());
+  return crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('cabo48-live-link-v1'),iterations:150000,hash:'SHA-256'},k,512)})
+    .then(function(bits){var u=new Uint8Array(bits),hx='';for(var i=0;i<13;i++)hx+=('0'+u[i].toString(16)).slice(-2);base='cabo48/'+hx;return crypto.subtle.importKey('raw',u.slice(32,64),{name:'AES-GCM'},false,['encrypt','decrypt'])}).then(function(k){key=k})}
+function seal(o){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(o))).then(function(ct){var out=new Uint8Array(12+ct.byteLength);out.set(iv);out.set(new Uint8Array(ct),12);return b64(out)})}
+function unseal(str){var u=unb64(str);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})}
+function up(){var n=0;conns.forEach(function(c){if(c.up)n++});return n}
+function online(){return Date.now()-lastPeer<70000}
+function st(){return !want?'off':err?'error':up()?'on':'connecting'}
+function tell(){try{H&&H.status&&H.status(st(),online(),up())}catch(e){}}
+function onMsg(g,t,m){if(g!==gen||t.indexOf(base+'/')!==0)return;var parts=t.slice(base.length+1).split('/');if(parts.length!==2||parts[1]===dev)return;var str=m.toString();if(!str)return;
+  if(seen.indexOf(str)>-1)return;seen.push(str);if(seen.length>60)seen.shift();
+  unseal(str).then(function(o){if(g!==gen||!o||typeof o!=='object'||!(+o.ts>0))return;if(Math.abs(Date.now()-o.ts)<150000){lastPeer=Date.now()}tell();try{H.msg&&H.msg(parts[0],o,parts[1])}catch(e){}},function(){})}
+function open(cn,g){if(!want||g!==gen)return;var c,dead=false;
+  function fail(){if(dead)return;dead=true;cn.up=false;try{c&&c.end(true)}catch(e){}if(cn.c===c)cn.c=null;tell();if(!want||g!==gen)return;cn.n++;clearTimeout(cn.t);cn.t=setTimeout(function(){open(cn,g)},Math.min(30000,1500*Math.pow(1.7,cn.n)))}
+  try{c=window.mqtt.connect(cn.url,{clientId:'cabo48_'+dev+'_'+Math.random().toString(36).slice(2,7),clean:true,keepalive:25,reconnectPeriod:0,connectTimeout:9000})}catch(e){fail();return}
+  cn.c=c;
+  c.on('connect',function(){if(dead)return;c.subscribe(base+'/#',{qos:0},function(e2){if(e2||dead){fail();return}cn.up=true;cn.n=0;tell();try{H.connected&&H.connected()}catch(e){}})});
+  c.on('message',function(t,m){onMsg(g,t,m)});c.on('error',fail);c.on('close',fail);c.on('offline',fail)}
+function pub(kind,payload,retain){var n=0;conns.forEach(function(cn){if(cn.up&&cn.c){try{cn.c.publish(base+'/'+kind+'/'+dev,payload,{retain:!!retain,qos:0});n++}catch(e){}}});return n}
+function send(kind,obj,retain){if(!want||!key||!up())return false;var g=gen;if(obj===null){pub(kind,'',true);return true}seal(obj).then(function(p){if(g===gen)pub(kind,p,retain)},function(){});return true}
+function halt(){gen++;conns.forEach(function(cn){clearTimeout(cn.t);try{cn.c&&cn.c.end(true)}catch(e){}cn.c=null;cn.up=false});conns=[];clearInterval(hbT);lastPeer=0;seen=[];key=null}
+window.CaboLink={start:function(code,device,hooks){halt();H=hooks;dev=device;want=true;err=false;var g=gen;tell();
+    function go(){if(g!==gen)return;if(!window.crypto||!crypto.subtle||!window.mqtt){err=true;tell();return}
+      derive(code).then(function(){if(g!==gen)return;conns=BROKERS.map(function(u){return {url:u,c:null,up:false,t:null,n:0}});conns.forEach(function(cn){open(cn,g)})},function(){err=true;tell()})}
+    if(window.mqtt)go();else{var s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=function(){if(g===gen){err=true;tell()}};document.head.appendChild(s)}
+    hbT=setInterval(function(){send('h',{ts:Date.now()},false);tell()},20000)},
+  stop:function(){want=false;halt();tell()},
+  send:send,state:st,peerOnline:online,relays:up,
+  wake:function(){if(!want)return;var g=gen;conns.forEach(function(cn){if(!cn.c){clearTimeout(cn.t);cn.n=0;open(cn,g)}})}};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)window.CaboLink.wake()});
+addEventListener('online',function(){window.CaboLink.wake()});
+})();
+
+(function(){
+var box=document.getElementById('lk');if(!box||PRINT||!window.CaboLink)return;
+function $(i){return document.getElementById(i)}
+var ABC='ABCDEFGHJKMNPQRSTVWXYZ23456789',GROUPS=['p','w','b','l'],QUICK=['On my way','Ready in 10','Running late','Come look at this','Where are you?','Order me one'],NS='http://www.w3.org/2000/svg';
+function rnd(n){var out='',u=new Uint8Array(1);while(out.length<n){crypto.getRandomValues(u);if(u[0]<240)out+=ABC[u[0]%30]}return out}
+function fmt(c){return c.slice(0,5)+'-'+c.slice(5)}
+function norm(v){v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==10)return '';for(var i=0;i<10;i++)if(ABC.indexOf(v[i])<0)return '';return v}
+function peerName(){var w=state.peer&&state.peer.who;if(w==='sarvesh')return 'Sarvesh';if(w==='riley')return 'Riley';return state.who==='sarvesh'?'Riley':state.who==='riley'?'Sarvesh':'The other phone'}
+function ago(ts){var m=(Date.now()-ts)/60000;if(!(ts>0))return '';if(m<1)return 'just now';if(m<60)return Math.round(m)+' min ago';if(m<1440)return Math.round(m/60)+' h ago';return 'a while ago'}
+function clock(ts){try{return new Date(ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+function say(t){$('lk-toast').textContent=t||''}
+if(!state.dev||!/^[a-z0-9]{8}$/.test(state.dev)){try{state.dev=rnd(8).toLowerCase()}catch(e){state.dev=Math.random().toString(36).slice(2,10)}}
+['lts','lsh'].forEach(function(f){if(!state[f]||typeof state[f]!=='object')state[f]={};GROUPS.forEach(function(g){if(!state[f][g]||typeof state[f][g]!=='object')state[f][g]={}})});
+if(!Array.isArray(state.pings))state.pings=[];
+
+/* every change gets a timestamp, so the two phones can agree on the newest */
+function def(g){return g==='p'?'':0}
+function cur(){var o={p:{},w:{},b:{},l:{}},k;for(k in CHOICES)o.p[k]=state.pick[k]||'';WISHES.forEach(function(w,i){o.w[i]=state.wish.indexOf(w)>-1?1:0});for(k in state.booked)o.b[k]=state.booked[k]?1:0;for(k in state.log)o.l[k]=state.log[k]?1:0;return o}
+function stamp(t){var c=cur(),ch=false;GROUPS.forEach(function(g){for(var k in c[g]){var old=state.lsh[g][k];if(old===undefined)old=def(g);if(c[g][k]!==old){state.lts[g][k]=t||Date.now();state.lsh[g][k]=c[g][k];ch=true}}});return ch}
+if(!state.lkInit){stamp(1);state.lkInit=1;saveRaw()}
+function snap(){var o={ts:Date.now(),who:state.who||'',p:{},w:{},b:{},l:{},n:state.note.trim().slice(0,400),h:state.whales|0,r:state.best>0?state.best:0};GROUPS.forEach(function(g){for(var k in state.lts[g])o[g][k]=[state.lsh[g][k],state.lts[g][k]]});return o}
+var pushT=null;function push(){if(!state.lk)return;clearTimeout(pushT);pushT=setTimeout(function(){CaboLink.send('s',snap(),true)},350)}
+saveHook=function(){stamp();push()};
+function valid(g,k,v){if(g==='p')return !!CHOICES[k]&&(v===''||CHOICES[k].options.some(function(x){return x.id===v}));if(g==='w')return /^\d{1,2}$/.test(k)&&WISHES[+k]!==undefined&&(v===0||v===1);if(g==='b')return /^[a-z0-9-]{1,40}$/.test(k)&&(v===0||v===1);return /^\d{1,2}$/.test(k)&&LOG[+k]!==undefined&&(v===0||v===1)}
+function apply(g,k,v){if(g==='p'){if(v)state.pick[k]=v;else delete state.pick[k]}else if(g==='w'){var w=WISHES[+k],i=state.wish.indexOf(w);if(v&&i<0)state.wish.push(w);if(!v&&i>-1)state.wish.splice(i,1)}else if(g==='b')state.booked[k]=!!v;else state.log[k]=!!v}
+function bookLabel(id){var out='';for(var k in CHOICES)CHOICES[k].options.forEach(function(o){if(o.book&&o.book.id===id)out=o.book.label});if(!out)out={'b-transfer':'Airport transfer','b-farallon-sun':'El Farallón, Sunday','b-nobu':'Nobu, Sunday'}[id]||'a reservation';return out.split(',')[0]}
+function describe(g,k,v){if(g==='p')return CHOICES[k].label+': '+picked(k).name;if(g==='w')return (v?'Added a wish: ':'Dropped a wish: ')+WISHES[+k];if(g==='b')return (v?'Booked: ':'Not booked after all: ')+bookLabel(k);return (v?'Checked off: ':'Unchecked: ')+LOG[+k]}
+var firstMerge=true;
+function merge(o,from){var now=Date.now(),changes=[];
+  GROUPS.forEach(function(g){var src=o[g];if(!src||typeof src!=='object')return;for(var k in src){if(!Object.prototype.hasOwnProperty.call(src,k))continue;var e=src[k];if(!Array.isArray(e))continue;var v=e[0],t=Math.floor(+e[1]);if(!(t>0)||!valid(g,k,v))continue;if(t>now+300000)t=now;
+    var mt=state.lts[g][k]||0,mv=state.lsh[g][k];if(mv===undefined)mv=def(g);
+    if(t>mt||(t===mt&&v!==mv&&String(from)>state.dev)){state.lts[g][k]=t;state.lsh[g][k]=v;if(v!==mv){apply(g,k,v);changes.push([g,k,v])}}}});
+  var p=state.peer||{},np={who:o.who==='sarvesh'||o.who==='riley'?o.who:'',n:typeof o.n==='string'?o.n.slice(0,400):'',h:o.h>0&&o.h<1000?Math.floor(o.h):0,r:(+o.r>5&&+o.r<900)?Math.round(+o.r*10)/10:0};
+  var known=!!state.peer,pch=!known||p.who!==np.who||p.n!==np.n||p.h!==np.h||p.r!==np.r;state.peer=np;var pn=peerName(),notes=[];
+  if(np.n){if(known&&p.n!==np.n)notes.push('Left a note: '+(np.n.length>70?np.n.slice(0,70)+'…':np.n));state.inNote=pn+' says: '+np.n}else if(p.n)state.inNote='';
+  if(np.r){if(known&&p.r!==np.r)notes.push('Flew the Cape run in '+np.r.toFixed(1)+' s');state.rival={n:pn,t:np.r}}
+  if(known&&np.h>(p.h||0))notes.push('Spotted a whale. '+(np.h+state.whales)+' between you');
+  if(changes.length||pch){saveRaw();all();renderWish();renderLog();renderWhales();renderTheirNote();try{fpLabels()}catch(e){}peerBits()}
+  var lines=changes.map(function(c){return describe(c[0],c[1],c[2])}).concat(notes);
+  if(lines.length){if(firstMerge&&lines.length>2)banner(pn,'Synced. '+lines.length+' updates from '+pn+"'s phone.");else banner(pn,lines.slice(0,3).join(' · ')+(lines.length>3?' · and '+(lines.length-3)+' more':''))}
+  firstMerge=false}
+function peerBits(){var el=$('whales-peer');if(!el)return;var h=state.lk&&state.peer?state.peer.h:0;el.hidden=!h;if(h)el.textContent=peerName()+' has counted '+h+'. Together: '+(h+state.whales)+'.'}
+
+/* banner, buzz, chime */
+var bT=null,ac=null;
+function hideB(){$('lk-banner').classList.remove('show')}
+function banner(who,txt,act,ms){$('lk-b-who').textContent=who;$('lk-b-txt').textContent=txt;var a=$('lk-b-act');a.hidden=!act;a.onclick=null;if(act){a.textContent=act.label;a.onclick=function(){hideB();act.fn()}}$('lk-banner').classList.add('show');clearTimeout(bT);bT=setTimeout(hideB,act?25000:ms||8000)}
+$('lk-b-x').addEventListener('click',hideB);
+document.addEventListener('pointerdown',function(){if(ac||!state.lk)return;try{var A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}catch(e){}},{passive:true});
+function buzz(){try{navigator.vibrate&&navigator.vibrate([70,50,70])}catch(e){}try{if(!ac)return;if(ac.state==='suspended')ac.resume();var t=ac.currentTime;[[880,0],[1318.5,.13]].forEach(function(n){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.16,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+.5);o.connect(g);g.connect(ac.destination);o.start(t+n[1]);o.stop(t+n[1]+.55)})}catch(e){}}
+
+/* pings */
+function renderPings(){var ul=$('lk-hist');ul.textContent='';state.pings.slice(-5).reverse().forEach(function(p){var li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span'),t=document.createElement('i');if(!p.m)li.className='in';b.textContent=p.m?'You':(state.peer&&state.peer.who?peerName():'Them');sp.textContent=p.txt;t.textContent=clock(p.ts);li.appendChild(b);li.appendChild(sp);li.appendChild(t);ul.appendChild(li)})}
+function sendPing(txt){txt=String(txt||'').replace(/\s+/g,' ').trim().slice(0,80);if(!txt)return false;var o={ts:Date.now(),id:Math.random().toString(36).slice(2,10),txt:txt};
+  if(!CaboLink.send('p',o,true)){say('Not connected right now. Try again in a moment.');return false}
+  state.pings.push({id:o.id,txt:txt,ts:o.ts,m:1});state.pings=state.pings.slice(-12);saveRaw();renderPings();say(CaboLink.peerOnline()?'Sent.':'Sent. '+peerName()+' sees it on opening the app.');return true}
+function gotPing(o){if(typeof o.txt!=='string'||typeof o.id!=='string')return;var txt=o.txt.replace(/\s+/g,' ').trim().slice(0,80),id=o.id.slice(0,12);if(!txt||Date.now()-o.ts>1800000)return;if(state.pings.some(function(p){return p.id===id}))return;
+  state.pings.push({id:id,txt:txt,ts:Math.floor(+o.ts),m:0});state.pings=state.pings.slice(-12);saveRaw();renderPings();
+  var act=null;if(/where are you/i.test(txt)&&!state.shareLoc)act={label:'Share my location',fn:function(){setShare(true)}};banner(peerName(),txt,act,14000);buzz()}
+QUICK.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',function(){sendPing(q)});$('lk-pings').appendChild(b)});
+QUICK.slice(0,2).concat(QUICK[4]).forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',function(){if(sendPing(q)){var t=$('lk-mini-t'),old=t.textContent;t.textContent='Sent: '+q;setTimeout(ui,2500)}});$('lk-mini-b').appendChild(b)});
+function sendMsg(){var i=$('lk-msg');if(sendPing(i.value))i.value=''}
+$('lk-msg-send').addEventListener('click',sendMsg);$('lk-msg').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendMsg()}});
+
+/* where we are */
+var peerLoc=null,lastSent=0;
+function dist(km){return km<1?Math.max(10,Math.round(km*100)*10)+' m':km.toFixed(1)+' km'}
+function nearest(lat,lon){var best=null;PINS.forEach(function(p){var km=hav(lat,lon,p.lat,p.lon);if(!best||km<best.km)best={p:p,km:km}});return best}
+function placePeer(loc){[].forEach.call(document.querySelectorAll('svg.chart'),function(svg){var d=svg.dataset,w=+d.w,e=+d.e,sN=+d.s,n=+d.n,vb=svg.viewBox.baseVal,g=svg.querySelector('.peer');
+  if(!loc||!(loc.lon>=w&&loc.lon<=e&&loc.lat>=sN&&loc.lat<=n)){if(g)g.remove();return}
+  if(!g){g=document.createElementNS(NS,'g');g.setAttribute('class','peer');var r=document.createElementNS(NS,'circle');r.setAttribute('class','ring');r.setAttribute('r','30');var c=document.createElementNS(NS,'circle');c.setAttribute('class','dot');c.setAttribute('r','12');var t=document.createElementNS(NS,'text');g.appendChild(r);g.appendChild(c);g.appendChild(t);svg.appendChild(g)}
+  g.querySelector('text').textContent=peerName().charAt(0);g.setAttribute('transform','translate('+((loc.lon-w)/(e-w)*vb.width).toFixed(1)+' '+((n-loc.lat)/(n-sN)*vb.height).toFixed(1)+')')})}
+function whereText(){var pn=peerName();if(!peerLoc)return '';var near=nearest(peerLoc.lat,peerLoc.lon),t;
+  if(lastFix){var c=lastFix.coords,km=hav(c.latitude,c.longitude,peerLoc.lat,peerLoc.lon);t=km<.03?pn+' is right here with you':pn+' is '+dist(km)+' away, to the '+dirWord(bearing(c.latitude,c.longitude,peerLoc.lat,peerLoc.lon))+(near.km<1.2?', near '+near.p.name:'')}
+  else t=near.km>150?pn+' is not in Cabo yet':pn+' is '+(near.km<.25?'at ':dist(near.km)+' from ')+near.p.name;return t}
+function showPeerLoc(){if(peerLoc&&Date.now()-peerLoc.ts>900000)peerLoc=null;if(!state.lk)peerLoc=null;placePeer(peerLoc);
+  if(window.CaboFlight&&CaboFlight.ready&&CaboFlight.peer)CaboFlight.peer(peerLoc?peerLoc.lat:null,peerLoc?peerLoc.lon:null,peerName());
+  whereLine()}
+function whereLine(){var L=[];if(peerLoc)L.push(whereText()+'. Updated '+ago(peerLoc.ts)+'.');else if(state.lk)L.push(peerName()+' is not sharing a location right now.');
+  if(state.lk&&state.shareLoc)L.push(lastFix?'Yours is being shared.':(gpsWatch===null?'This browser has no location to share yet.':'Finding you…'));$('lk-where').textContent=L.join(' ')}
+lkPeerShow=showPeerLoc;
+function sendLoc2(force){if(!state.lk||!state.shareLoc||!lastFix)return;var now=Date.now();if(!force&&now-lastSent<8000)return;var c=lastFix.coords;if(CaboLink.send('l',{ts:now,lat:+c.latitude.toFixed(5),lon:+c.longitude.toFixed(5),acc:Math.round(c.accuracy||0)},false))lastSent=now}
+lkFix=function(){sendLoc2(false);showPeerLoc();ui()};
+function setShare(v){state.shareLoc=!!v;saveRaw();$('lk-loc').checked=!!v;if(v){if(gpsWatch===null)$('gps-btn').click();sendLoc2(true)}else CaboLink.send('l',{ts:Date.now(),off:1},false);showPeerLoc()}
+$('lk-loc').addEventListener('change',function(){setShare(this.checked)});
+
+/* link, unlink, status */
+var here=false,lastHello=0,lastSeenSave=0,lastHereBanner=0,showCode=false;
+$('lk-showcode').addEventListener('click',function(){showCode=!showCode;ui()});
+function onMsg(kind,o,from){var fresh=Math.abs(Date.now()-o.ts)<150000;
+  if(fresh){state.peerSeen=Date.now();if(Date.now()-lastSeenSave>30000){lastSeenSave=Date.now();saveRaw()}if(!here&&Date.now()-lastHello>8000){lastHello=Date.now();CaboLink.send('h',{ts:Date.now()},false);sendLoc2(true)}}
+  if(kind==='s')merge(o,from);
+  else if(kind==='l'){if(o.off)peerLoc=null;else if(isFinite(o.lat)&&isFinite(o.lon)&&Math.abs(o.lat)<=90&&Math.abs(o.lon)<=180&&Date.now()-o.ts<600000&&(!peerLoc||o.ts>=peerLoc.ts))peerLoc={lat:+o.lat,lon:+o.lon,acc:+o.acc||0,ts:Math.min(Date.now(),Math.floor(+o.ts))};showPeerLoc()}
+  else if(kind==='p')gotPing(o);
+  ui()}
+function startLink(){firstMerge=true;CaboLink.start(state.lk,state.dev,{status:function(){ui()},msg:onMsg,connected:function(){CaboLink.send('h',{ts:Date.now()},false);stamp();CaboLink.send('s',snap(),true);if(state.shareLoc){if(gpsWatch===null&&navigator.geolocation)$('gps-btn').click();sendLoc2(true)}}})}
+function link(code,mine){state.lk=code;state.peer=null;state.peerSeen=0;saveRaw();startLink();ui();say(mine?'Now enter this code on the other phone.':'Linking…')}
+$('lk-new').addEventListener('click',function(){var c;try{c=rnd(10)}catch(e){say('This browser cannot make a secure code.');return}link(c,true)});
+function join(){var c=norm($('lk-in').value);if(!c){say('That code does not look right. It is ten letters and numbers.');return}$('lk-in').value='';link(c,false)}
+$('lk-join').addEventListener('click',join);$('lk-in').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();join()}});
+var armedU=0;$('lk-unlink').addEventListener('click',function(){var b=this;if(!armedU){armedU=1;b.textContent='Tap again to unlink';setTimeout(function(){armedU=0;b.textContent='Unlink'},4000);return}armedU=0;b.textContent='Unlink';
+  CaboLink.send('l',{ts:Date.now(),off:1},false);CaboLink.send('s',null);CaboLink.send('p',null);setTimeout(function(){if(!state.lk)CaboLink.stop()},500);state.lk='';state.peer=null;state.peerSeen=0;state.shareLoc=false;peerLoc=null;here=false;saveRaw();showPeerLoc();peerBits();ui();say('Unlinked. Nothing more is sent from this phone.')});
+$('lk-send').addEventListener('click',function(){var txt='Link your Cabo 48 app to mine. Open the app, scroll to Live link and enter '+fmt(state.lk)+'. Or tap: '+APP_URL+'#j'+state.lk;
+  function copy(){try{navigator.clipboard.writeText(txt).then(function(){say('Copied. Paste it into a text.')},function(){say('Read the code out instead: '+fmt(state.lk))})}catch(e){say('Read the code out instead: '+fmt(state.lk))}}
+  if(navigator.share){try{navigator.share({text:txt}).then(function(){say('Sent.')},function(err){if(!err||err.name!=='AbortError')copy()})}catch(e){copy()}}else copy()});
+function ui(){var linked=!!state.lk,s=CaboLink.state(),on=linked&&s==='on',was=here,pn=peerName();here=on&&CaboLink.peerOnline();
+  $('lk-off').hidden=linked;$('lk-on').hidden=!linked;$('lk-live').hidden=!linked;
+  var cls='lk-dot'+(here?' on':linked?' wait':''),txt,sub;
+  if(!linked){txt='Not linked';sub='Link the two phones and every pick, wish, booking and check-off lands on the other one as it happens. You can see each other on the chart and send a one-tap ping.'}
+  else if(s==='error'){txt='This browser cannot link';sub='Open the app in Safari or Chrome and try again.'}
+  else if(!on){txt=navigator.onLine===false?'No signal':'Connecting…';sub='It reconnects by itself. Changes made meanwhile are sent when it does.'}
+  else if(here){txt=pn+' is here now';sub='Both phones are open. Changes show up on the other one in about a second.'}
+  else if(state.peer){txt='Linked with '+pn;sub=(state.peerSeen?'Last on the app '+ago(state.peerSeen)+'. ':'')+'Changes wait and arrive when the other phone opens the app.'}
+  else{txt='Waiting for the other phone';sub='Enter the code on the other phone. This one keeps listening.'}
+  var paired=linked&&!!state.peer;$('lk-codebox').hidden=paired&&!showCode;$('lk-send').hidden=paired&&!showCode;$('lk-showcode').hidden=!paired;$('lk-showcode').textContent=showCode?'Hide the code':'Show the code';
+  if(on&&$('lk-toast').textContent==='Linking…')say('');
+  $('lk-dot').className=cls;$('lk-state').textContent=txt;$('lk-sub').textContent=sub;$('lk-code').textContent=linked?fmt(state.lk):'';$('lk-peer-n').textContent=pn;$('lk-loc').checked=!!state.shareLoc;
+  whereLine();$('lk-chip').hidden=!linked;$('lk-chip-dot').className=cls;$('lk-chip-t').textContent=here?(state.peer&&state.peer.who?pn:'Here'):on?'Linked':'Offline';
+  $('lk-mini-dot').className=cls;$('lk-mini-a').hidden=linked;$('lk-mini-b').hidden=!linked;
+  $('lk-mini-t').textContent=!linked?'Two phones, one plan.':(here?pn+' is here now':txt)+(peerLoc?' · '+whereText().replace(pn+' is ','').replace(/^right here with you$/,'right here'):'');
+  if(here&&!was&&Date.now()-lastHereBanner>600000){lastHereBanner=Date.now();banner(pn,'Opened the app. You are linked.')}
+  if(was!==here)renderPings()}
+function readJoin(){var h=location.hash||'';if(h.indexOf('#j')!==0)return;var c=norm(h.slice(2));clearHash();if(!c)return;
+  if(state.lk===c)say('This phone is already linked with that code.');else if(state.lk)say('This phone is linked with a different code. Unlink first to use the new one.');else{$('lk-in').value=fmt(c);say('Code filled in. Tap Link.')}
+  setTimeout(function(){try{$('lk').scrollIntoView({block:'center'})}catch(e){}},300)}
+addEventListener('hashchange',readJoin);
+renderPings();peerBits();ui();readJoin();if(state.lk)startLink();
+setInterval(function(){showPeerLoc();ui()},15000);
+window.__lk={snap:snap,merge:merge,ui:ui};
+})();
+/*ENDLK*/
 /* scroll progress and tab highlight */
 var tabs=[].slice.call(document.querySelectorAll('.tabbar a')),marks=['now','fly','plan','map','tools','sos'].map(function(id){return document.getElementById(id)}),prog=document.getElementById('progress'),ticking=0;
 function onScroll(){ticking=0;var de=document.documentElement,max=de.scrollHeight-innerHeight,y=window.scrollY||de.scrollTop;if(prog)prog.style.width=(max>0?Math.min(100,y/max*100):0)+'%';
@@ -1652,6 +1905,8 @@ function start(host){
     g.add(pil,gem,rg,lb,hit);scene.add(g);hits.push(hit);beacons[p.id]={g:g,gem:gem,pil:pil,ring:rg,label:lb,x:x,z:z,gy:gy,pin:p}});
   var me=new T.Group(),meDot=new T.Mesh(new T.SphereGeometry(.9,12,8),new T.MeshBasicMaterial({color:0x5BEDE2})),meBeam=new T.Mesh(new T.CylinderGeometry(.18,.18,16,8,1,true),new T.MeshBasicMaterial({color:0x5BEDE2,transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false}));
   meDot.position.y=16.5;meBeam.position.y=8;me.add(meDot,meBeam);me.visible=false;scene.add(me);
+  var peer=new T.Group(),peerDot=new T.Mesh(new T.SphereGeometry(.9,12,8),new T.MeshBasicMaterial({color:0xFFF4D6})),peerBeam=new T.Mesh(new T.CylinderGeometry(.18,.18,16,8,1,true),new T.MeshBasicMaterial({color:0xE2BE72,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false})),peerLab=null,peerNm='';
+  peerDot.position.y=16.5;peerBeam.position.y=8;peer.add(peerDot,peerBeam);peer.visible=false;scene.add(peer);
 
   /* ---------- route ---------- */
   var route=null,tubes=[];
@@ -1788,6 +2043,7 @@ function start(host){
     pstate:function(){var r=pilot.rings[pilot.next];return {on:pilot.on,x:pilot.pos.x,y:pilot.pos.y,z:pilot.pos.z,psi:pilot.psi,next:pilot.next,total:pilot.rings.length,time:pilot.time,done:pilot.done,run:pilot.run,rx:r?r.c.x:0,ry:r?r.c.y:0,rz:r?r.c.z:0}},
     refresh:function(){var c=st.clock;buildRoute();if(route&&c)seekClock(c)},play:function(v){st.playing=v;if(v&&route&&st.t>=route.total-.01)st.t=0;hud.playing(st.playing)},toggle:function(){F.play(!st.playing)},
     speed:function(v){st.speed=v},mode:function(m){st.mode=m;hud.mode(m)},seek:function(f){if(route)st.t=clamp(f,0,.9999)*route.total},seekClock:seekClock,seekPin:seekPin,
+    peer:function(lat,lon,name){if(lat==null||lon==null||lon<W||lon>E||lat<S||lat>N){peer.visible=false;return}if(name&&name!==peerNm){if(peerLab)peer.remove(peerLab);peerLab=label(name.charAt(0),name);peerLab.position.y=19.5;peer.add(peerLab);peerNm=name}var x=X(lon),z=Z(lat);peer.position.set(x,groundY(x,z),z);peer.visible=true},
     me:function(lat,lon){if(lon<W||lon>E||lat<S||lat>N){me.visible=false;return}var x=X(lon),z=Z(lat);me.position.set(x,groundY(x,z),z);me.visible=true},
     run:function(v){if(v&&!running){running=true;last=performance.now();requestAnimationFrame(loop)}else if(!v)running=false},state:function(){return {t:st.t,total:route?route.total:0,clock:st.clock,mode:st.mode,wps:route?route.wp.map(function(w){return w.pin}):[],segs:route?route.segs.map(function(g){return [g.type[0],route.wp[g.i].pin,+(g.t0/route.total).toFixed(3),+(g.t1/route.total).toFixed(3)]}):[]}},
     step:function(n){for(var i=0;i<(n||1);i++)frame(last+50)},hop:function(dir){if(!route)return;var d=route.segs.filter(function(g){return g.type==='dwell'}),i=0;for(var k=0;k<d.length;k++)if(st.t>=d[k].t0-.01)i=k;if(dir>0)i=Math.min(d.length-1,i+1);else if(st.t-d[i].t0<1.2)i=Math.max(0,i-1);st.t=d[i].t0+.02},
