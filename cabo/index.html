@@ -1579,7 +1579,7 @@ if(icsBtn)icsBtn.addEventListener('click',function(){try{var url=URL.createObjec
 /* Cabo 48 live link: an encrypted channel between the two phones. Messages are sealed on the phone with a key made from the pair code, then carried by public message relays that only ever see ciphertext. Every relay is used at once, so one being down does not matter. */
 (function(){
 "use strict";
-var BROKERS=window.__caboBrokers||['wss://mqtt.eclipseprojects.io/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+var BROKERS=window.__caboBrokers||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
 var LIB='mqtt.min.js',conns=[],key=null,base='',dev='',H=null,want=false,lastPeer=0,hbT=null,seen=[],gen=0,err=false;
 function b64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function unb64(str){var b=atob(str),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -1753,7 +1753,7 @@ function onScroll(){ticking=0;var de=document.documentElement,max=de.scrollHeigh
   var on=0;marks.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<=140)on=i});tabs.forEach(function(t,i){t.setAttribute('aria-current',i===on?'true':'false')})}
 if(!PRINT){addEventListener('scroll',function(){if(!ticking){ticking=1;requestAnimationFrame(onScroll)}},{passive:true});onScroll()}
 window.__ics=icsText;
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');navigator.serviceWorker.ready.then(function(r){if(navigator.onLine!==false&&r.active)r.active.postMessage('heal')},function(){})}catch(e){}}
 })();
 </script>
 <script>/* Cabo 48 flight deck: a 3D flyover of the plan. Needs window.__caboFlight (data hooks) from the page script. */
